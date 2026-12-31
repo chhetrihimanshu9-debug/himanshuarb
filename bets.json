@@ -73,6 +73,36 @@
   },
   {
    "sport": "ice hockey",
+   "event": "Augsburger Panther vs Schwenninger Wild Wings",
+   "league": "Germany - DEL",
+   "market": "1-2 OT+SO",
+   "starts": "2027-01-02T19:00:00.000Z",
+   "sourceName": "Surebet.com",
+   "sourceUrl": "https://en.surebet.com/surebets",
+   "oddsChecked": "2027-01-01T00:42:00+05:30",
+   "note": "Verify odds before betting.",
+   "arbPct": 0.91,
+   "stakePresent": true,
+   "stakeCombo": true,
+   "legs": [
+    {
+     "site": "Stake",
+     "outcome": "Schwenninger Wild Wings",
+     "odds": 2.55,
+     "url": "https://stake.jp/sports/ice-hockey/germany/del/42790324-augsburger-panther-wild-wings",
+     "amount": 3957.35
+    },
+    {
+     "site": "BC.Game",
+     "outcome": "Augsburger Panther",
+     "odds": 1.67,
+     "url": "https://bc.game",
+     "amount": 6042.65
+    }
+   ]
+  },
+  {
+   "sport": "ice hockey",
    "event": "Linkopings HC vs Frolunda HC",
    "league": "Sweden SHL",
    "market": "Total goals 5.5",
@@ -376,6 +406,6 @@
    ]
   }
  ],
- "updatedAt": "2026-12-31T19:00:59.895588Z",
+ "updatedAt": "2026-12-31T19:12:59.561958Z",
  "sourceNote": "Synced from himanshuarb scanner + APIs."
 }
