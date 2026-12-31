@@ -36,7 +36,10 @@
   .sport-pill.active { background: linear-gradient(90deg, #0891b2, #14b8a6); border-color: #22d3ee; color: #ffffff; box-shadow: 0 6px 18px rgba(8,145,178,.35); }
   .sport-pill .count { background: rgba(255,255,255,.14); border-radius: 999px; padding: 0 7px; margin-left: 6px; font-size: 12px; }
   .sport-pill.active .count { background: rgba(255,255,255,.25); }
-  .filter-bar { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 0 0 10px; margin-left: 0; align-items: center; }
+  main.main-top { padding-bottom: 0; }
+  main.main-rest { padding-top: 0; }
+  .filters-full { width: 100%; max-width: none; margin: 0; padding: 0 16px; text-align: left; }
+  .filter-bar { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; width: 100%; padding: 0 0 10px; margin: 0; align-items: center; text-align: left; }
   .filter-label { color: #94a3b8; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; text-align: left; padding-left: 0; margin-left: 0; justify-self: start; }
   .filter-pills { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
   .filter-pill { flex: 0 0 auto; background: #0e1729; color: #cbd5e1; border: 1px solid rgba(148,163,184,.3); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
@@ -155,7 +158,7 @@
   <div class="snapshot-badge" id="refreshBadge"><span class="refresh-dot"></span>Auto-refresh on · updates every 60s</div>
 </header>
 
-<main>
+<main class="main-top">
   <div class="warning">⚠️ Odds change fast. Always verify the odds on Stake and the other site before placing any bet. Amounts below are calculated from the odds shown.</div>
 
   <div class="controls">
@@ -170,8 +173,14 @@
 
   <div class="source-note" id="sourceNote">Loading latest bets…</div>
   <nav class="sports-bar" id="sportsBar" aria-label="Sports"></nav>
+</main>
+
+<div class="filters-full">
   <nav class="filter-bar" id="dateBar" aria-label="Date filter"></nav>
   <nav class="filter-bar" id="resultBar" aria-label="Result filter"></nav>
+</div>
+
+<main class="main-rest">
   <div id="sections"></div>
 
   <section class="tools" aria-label="Tools and help">
