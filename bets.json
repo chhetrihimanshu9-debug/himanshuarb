@@ -92,6 +92,117 @@
   },
   {
    "sport": "football",
+   "event": "Middlesbrough vs Preston North End",
+   "league": "England Championship",
+   "market": "Corners total",
+   "starts": "2027-01-01T15:00:00.000Z",
+   "sourceName": "Surebet.com",
+   "sourceUrl": "https://en.surebet.com/surebets",
+   "oddsChecked": "2026-12-31T23:13:00+05:30",
+   "note": "Verify odds before betting.",
+   "arbPct": 0.7,
+   "stakePresent": true,
+   "stakeCombo": true,
+   "legs": [
+    {
+     "site": "Stake",
+     "outcome": "Over 9.5 corners",
+     "odds": 1.5,
+     "url": "https://stake.jp/sports/soccer/england/championship/1798815600000-middlesbrough-preston",
+     "amount": 5579.37
+    },
+    {
+     "site": "Melbet",
+     "outcome": "Under 9.75 corners",
+     "odds": 2.96,
+     "url": "https://melbet.com/en/line/football/england-championship/211749-middlesbrough-preston-north-end",
+     "amount": 3402.05
+    },
+    {
+     "site": "Cloudbet",
+     "outcome": "Over 10.5 corners",
+     "odds": 1.67,
+     "url": "https://www.cloudbet.com",
+     "amount": 1018.58
+    }
+   ]
+  },
+  {
+   "sport": "basketball",
+   "event": "Cleveland Cavaliers vs Los Angeles Clippers",
+   "league": "NBA",
+   "market": "1st half",
+   "starts": "2026-12-31T20:00:00.000Z",
+   "sourceName": "Surebet.com",
+   "sourceUrl": "https://en.surebet.com/surebets",
+   "oddsChecked": "2026-12-31T23:13:00+05:30",
+   "note": "Verify odds before betting.",
+   "arbPct": 0.65,
+   "stakePresent": true,
+   "stakeCombo": true,
+   "legs": [
+    {
+     "site": "Stake",
+     "outcome": "1 / DNB (1st half)",
+     "odds": 1.32,
+     "url": "https://stake.jp/sports/basketball/usa/nba/1798747200000-cleveland-cavaliers-la-clippers",
+     "amount": 7625.27
+    },
+    {
+     "site": "Stake",
+     "outcome": "X (1st half draw)",
+     "odds": 28.0,
+     "url": "https://stake.jp/sports/basketball/usa/nba/1798747200000-cleveland-cavaliers-la-clippers",
+     "amount": 87.15
+    },
+    {
+     "site": "Melbet",
+     "outcome": "2 (1st half)",
+     "odds": 4.4,
+     "url": "https://melbet.com/en/line/basketball/usa-nba/211741-cleveland-cavaliers-los-angeles-clippers",
+     "amount": 2287.58
+    }
+   ]
+  },
+  {
+   "sport": "basketball",
+   "event": "New Orleans Pelicans vs Los Angeles Lakers",
+   "league": "NBA",
+   "market": "1st half",
+   "starts": "2027-01-01T01:00:00.000Z",
+   "sourceName": "Surebet.com",
+   "sourceUrl": "https://en.surebet.com/surebets",
+   "oddsChecked": "2026-12-31T23:13:00+05:30",
+   "note": "Verify odds before betting.",
+   "arbPct": 0.65,
+   "stakePresent": true,
+   "stakeCombo": true,
+   "legs": [
+    {
+     "site": "Stake",
+     "outcome": "2 / DNB (1st half)",
+     "odds": 1.32,
+     "url": "https://stake.jp/sports/basketball/usa/nba/1798765200000-new-orleans-pelicans-los-angeles-lakers",
+     "amount": 7624.95
+    },
+    {
+     "site": "1xBet",
+     "outcome": "1X (1st half)",
+     "odds": 3.8,
+     "url": "https://1xbet.com",
+     "amount": 642.1
+    },
+    {
+     "site": "1xBet",
+     "outcome": "1 (1st half)",
+     "odds": 4.4,
+     "url": "https://1xbet.com",
+     "amount": 1732.94
+    }
+   ]
+  },
+  {
+   "sport": "football",
    "event": "Swansea City vs Charlton Athletic",
    "league": "England Championship",
    "market": "Corners 1X2",
@@ -123,8 +234,45 @@
      "url": "https://1xbet.com"
     }
    ]
+  },
+  {
+   "sport": "football",
+   "event": "Watford vs Queens Park Rangers",
+   "league": "England Championship",
+   "market": "Corners",
+   "starts": "2027-01-01T15:00:00.000Z",
+   "sourceName": "Surebet.com",
+   "sourceUrl": "https://en.surebet.com/surebets",
+   "oddsChecked": "2026-12-31T23:13:00+05:30",
+   "note": "Verify odds before betting.",
+   "arbPct": 0.61,
+   "stakePresent": true,
+   "stakeCombo": true,
+   "legs": [
+    {
+     "site": "Stake",
+     "outcome": "X corners",
+     "odds": 7.6,
+     "url": "https://stake.jp/sports/soccer/england/championship/1798815600000-watford-queens-park-rangers",
+     "amount": 506.66
+    },
+    {
+     "site": "Cloudbet",
+     "outcome": "AH2(0) corners",
+     "odds": 1.62,
+     "url": "https://www.cloudbet.com/en/sports/soccer/england-championship/37918445",
+     "amount": 6210.69
+    },
+    {
+     "site": "1xBet",
+     "outcome": "1 corners",
+     "odds": 3.065,
+     "url": "https://1xbet.com",
+     "amount": 3282.65
+    }
+   ]
   }
  ],
- "updatedAt": "2026-12-31T17:36:20.869280Z",
+ "updatedAt": "2026-12-31T17:44:16.123445Z",
  "sourceNote": "Synced from himanshuarb scanner + APIs."
 }
