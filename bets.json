@@ -135,8 +135,107 @@
           "url": "https://sportsbook.draftkings.com/event/35271647"
         }
       ]
+    },
+    {
+      "sport": "football",
+      "event": "Kashima Antlers vs Gamba Osaka",
+      "league": "Emperor Cup",
+      "market": "Full Time Result",
+      "starts": "2027-01-01T04:45:00.000Z",
+      "sourceName": "OddsPapi",
+      "sourceUrl": "https://oddspapi.io",
+      "note": "Stake combination via OddsPapi; odds checked 18:45 IST 31 Dec 2026 and direct Stake link verified. Verify odds before betting.",
+      "arbPct": -0.5273353422298732,
+      "legs": [
+        {
+          "site": "Stake",
+          "outcome": "Draw",
+          "odds": 3.25,
+          "url": "https://stake.com/sports/e/e/e-e/1798778700000-kashima-antlers-gamba-osaka"
+        },
+        {
+          "site": "Winamax",
+          "outcome": "Kashima Antlers",
+          "odds": 2.25,
+          "url": null
+        },
+        {
+          "site": "asports.bet",
+          "outcome": "Gamba Osaka",
+          "odds": 3.95,
+          "url": null
+        }
+      ],
+      "stakePresent": true,
+      "stakeCombo": true
+    },
+    {
+      "sport": "football",
+      "event": "Sohar vs Saham",
+      "league": "Omani League",
+      "market": "1X2",
+      "starts": "2026-12-31T15:20:00.000Z",
+      "sourceName": "OddsPapi",
+      "sourceUrl": "https://oddspapi.io",
+      "note": "Saved bet odds rechecked 18:47 IST 31 Dec 2026; direct Stake link opened and verified. Betfair Exchange commission is not included in the odds. Verify before betting.",
+      "arbPct": -0.5671147118394226,
+      "legs": [
+        {
+          "site": "Stake",
+          "outcome": "Draw",
+          "odds": 3.1,
+          "url": "https://stake.com/sports/e/e/e-e/1798730400000-sohar-saham"
+        },
+        {
+          "site": "Betfair Exchange",
+          "outcome": "Sohar",
+          "odds": 3.35,
+          "url": null
+        },
+        {
+          "site": "Bet3000",
+          "outcome": "Saham",
+          "odds": 2.6,
+          "url": null
+        }
+      ],
+      "stakePresent": true,
+      "stakeCombo": true
+    },
+    {
+      "sport": "football",
+      "event": "Auckland FC vs Adelaide United FC",
+      "league": "A-League",
+      "market": "Full Time Result",
+      "starts": "2027-01-01T04:00:00.000Z",
+      "sourceName": "OddsPapi",
+      "sourceUrl": "https://oddspapi.io",
+      "note": "Stake combination via OddsPapi; odds checked 18:45 IST 31 Dec 2026 and direct Stake link verified. Verify odds before betting.",
+      "arbPct": -0.8649473163814481,
+      "legs": [
+        {
+          "site": "Stake",
+          "outcome": "Draw",
+          "odds": 3.7,
+          "url": "https://stake.com/sports/e/e/e-e/1798776000000-auckland-fc-adelaide-united"
+        },
+        {
+          "site": "DraftKings Predictions",
+          "outcome": "Auckland FC",
+          "odds": 2.273,
+          "url": null
+        },
+        {
+          "site": "ATG",
+          "outcome": "Adelaide United FC",
+          "odds": 3.35,
+          "url": null
+        }
+      ],
+      "stakePresent": true,
+      "stakeCombo": true
     }
   ],
-  "updatedAt": "2026-12-31T19:05:20+05:30",
-  "sourceNote": "Trusted sites only: Stake + Bet365, Pinnacle, Betfair Exchange, 1xBet, DraftKings, William Hill, Betway, Unibet, Melbet, BC.Game, Roobet, Cloudbet, Parimatch. Small/unknown sites removed."
+  "updatedAt": "2026-12-31T19:11:23.328720+05:30",
+  "sourceNote": "Synced from himanshuarb scanner + APIs."
 }
