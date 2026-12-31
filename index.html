@@ -163,7 +163,7 @@
 <header>
   <div>
     <div class="logo">himanshu<span>arb</span></div>
-    <div class="tagline">Sports arbitrage scanner — Stake on one side, hedge on another site</div>
+    <div class="tagline">Sports arbitrage scanner — all bets shown, no conditions</div>
   </div>
   <div class="snapshot-badge" id="refreshBadge"><span class="refresh-dot"></span>Auto-refresh on · updates every 60s</div>
 </header>
@@ -175,7 +175,7 @@
   </aside>
   <div class="content">
 <main class="main-top">
-  <div class="warning">⚠️ Odds change fast. Always verify the odds on Stake and the other site before placing any bet. Amounts below are calculated from the odds shown.</div>
+  <div class="warning">⚠️ Odds change fast. Always verify the odds on each site before placing any bet. Amounts below are calculated from the odds shown.</div>
 
   <div class="controls">
     <label for="customAmount">Total bet amount (₹)</label>
@@ -201,13 +201,13 @@
     <details class="tool">
       <summary><span class="tool-icon">＋</span> Check your own odds <span class="chev">⌄</span></summary>
       <div class="tool-body">
-        <p>Enter Stake odds for one side with its direct Stake bet link, and another bookmaker's odds for the other side — no link needed there, only the site name and the game name. Another sport is added only when its arbitrage is -1.00% or better. This preview stays in your browser and is not saved.</p>
+        <p>Enter odds for each side to preview amounts and profit or loss. Links are optional. This preview stays in your browser and is not saved.</p>
         <div class="field-grid">
           <div class="field full"><label for="ownGame">Game name</label><input id="ownGame" type="text" placeholder="e.g. India vs Australia"></div>
           <div class="field"><label for="ownTotal">Total amount (₹)</label><input id="ownTotal" type="number" min="1" step="any" value="10000"></div>
           <div class="field"><label for="ownStakeOutcome">Stake outcome</label><input id="ownStakeOutcome" type="text" placeholder="e.g. India"></div>
           <div class="field"><label for="ownStakeOdds">Stake odds</label><input id="ownStakeOdds" type="number" min="1.01" step="any" placeholder="e.g. 2.10"></div>
-          <div class="field full"><label for="ownStakeLink">Stake bet link</label><input id="ownStakeLink" type="url" placeholder="https://stake.com/sports/..."></div>
+          <div class="field full"><label for="ownStakeLink">Stake bet link (optional)</label><input id="ownStakeLink" type="url" placeholder="https://stake.com/sports/..."></div>
           <div class="field"><label for="ownSite">Other site name</label><input id="ownSite" type="text" placeholder="e.g. 1xBet"></div>
           <div class="field"><label for="ownOtherOutcome">Other outcome</label><input id="ownOtherOutcome" type="text" placeholder="e.g. Australia"></div>
           <div class="field"><label for="ownOtherOdds">Other site odds</label><input id="ownOtherOdds" type="number" min="1.01" step="any" placeholder="e.g. 2.05"></div>
@@ -234,7 +234,7 @@
     <details class="tool">
       <summary><span class="tool-icon">🏛</span> Which sites are covered <span class="chev">⌄</span></summary>
       <div class="tool-body">
-        <p>Every scan checks these 28 sources, plus direct bookmaker pages when needed to verify odds and the Stake link. A bet is shown only when Stake is one side with its direct link, and the other side has a site name and game name.</p>
+        <p>Every scan checks these 28 sources, plus direct bookmaker pages when needed to verify odds. All bets found are shown — no Stake, link or arbitrage-percentage condition.</p>
         <div class="source-chips" id="sourceChips"></div>
       </div>
     </details>
@@ -243,7 +243,7 @@
       <summary><span class="tool-icon">⚠</span> Before you bet — check these <span class="chev">⌄</span></summary>
       <div class="tool-body">
         <ul class="warn-list">
-          <li>Odds change fast — verify the odds on Stake and the other site before placing any bet.</li>
+          <li>Odds change fast — verify the odds on each site before placing any bet.</li>
           <li>Check you have enough balance on both sites, and that bet limits allow the full amounts.</li>
           <li>Make sure both sides are the same game, market and outcome rules (for example, draw and overtime rules can differ).</li>
           <li>Watch for commission, fees and rounding — they can turn a small profit into a small loss.</li>
@@ -276,7 +276,7 @@ var BETS = [];
 var PRESETS = [1000, 5000, 10000, 25000];
 var totalAmount = 10000;
 var activeSport = "all";
-var activeDate = "all-upcoming";
+var activeDate = "all-bets";
 var activeResult = "all";
 
 function fmt(n) {
@@ -285,9 +285,14 @@ function fmt(n) {
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
+function validOdds(o) { return isFinite(o) && o > 0; }
+function fmtOdds(o) { return validOdds(o) ? o.toFixed(2) : "—"; }
 function betMath(bet, total) {
-  var implied = bet.legs.reduce(function (sum, leg) { return sum + 1 / leg.odds; }, 0);
-  var stakes = bet.legs.map(function (leg) { return total * (1 / leg.odds) / implied; });
+  var implied = bet.legs.reduce(function (sum, leg) { return sum + (validOdds(leg.odds) ? 1 / leg.odds : 0); }, 0);
+  if (!(implied > 0)) {
+    return { stakes: bet.legs.map(function () { return 0; }), back: 0, profit: -total, pct: -100 };
+  }
+  var stakes = bet.legs.map(function (leg) { return validOdds(leg.odds) ? total * (1 / leg.odds) / implied : 0; });
   var back = total / implied;
   return { stakes: stakes, back: back, profit: back - total, pct: (back / total - 1) * 100 };
 }
@@ -322,6 +327,7 @@ function isLive(bet) {
   return st === "live" || st === "in-play" || st === "inplay" || st === "in play" || st === "playing";
 }
 function matchesDate(bet) {
+  if (activeDate === "all-bets") return true;
   if (activeDate === "live") return isLive(bet);
   var t = parseStart(bet);
   if (t === null) return isLive(bet) && activeDate === "all-upcoming";
@@ -364,6 +370,7 @@ function renderPresets() {
 
 function renderFilters() {
   var dates = [
+    { key: "all-bets", label: "All bets" },
     { key: "all-upcoming", label: "All upcoming" },
     { key: "live", label: "🔴 Live" },
     { key: "today", label: "Today" },
@@ -374,7 +381,7 @@ function renderFilters() {
     { key: "all", label: "All results" },
     { key: "profit", label: "🟢 Profit" },
     { key: "even", label: "⚪ Break-even" },
-    { key: "loss", label: "🟠 Small loss" }
+    { key: "loss", label: "🟠 Loss" }
   ];
   var savedDate = activeDate, savedResult = activeResult;
   var dateHtml = '<span class="filter-label">Date</span><div class="filter-pills">';
@@ -441,8 +448,8 @@ function betBox(bet) {
   var m = betMath(bet, totalAmount);
   var kind = m.profit > 0.5 ? "profit" : (m.profit < -0.5 ? "loss" : "even");
   var stripText = kind === "profit"
-    ? m.pct.toFixed(2) + "% GUARANTEED PROFIT"
-    : (kind === "loss" ? Math.abs(m.pct).toFixed(2) + "% SMALL LOSS" : "BREAK-EVEN");
+    ? m.pct.toFixed(2) + "% PROFIT"
+    : (kind === "loss" ? Math.abs(m.pct).toFixed(2) + "% LOSS" : "BREAK-EVEN");
   var parts = String(bet.event).split(/\s+vs\.?\s+/i);
   var home = parts[0] || bet.event;
   var away = parts[1] || "";
@@ -464,7 +471,7 @@ function betBox(bet) {
   bet.legs.forEach(function (leg) {
     var isStake = /^stake$/i.test(leg.site);
     html += '<div class="odds-col"><div class="odds-label">' + esc(outcomeLabel(bet, leg, home, away)) + "</div>";
-    html += '<div class="odds-box' + (isStake ? " stake-box" : "") + '"><div class="odds-val">' + leg.odds.toFixed(2) + "</div>";
+    html += '<div class="odds-box' + (isStake ? " stake-box" : "") + '"><div class="odds-val">' + fmtOdds(leg.odds) + "</div>";
     html += '<div class="book">' + esc(leg.site) + "</div></div></div>";
   });
   html += "</div></div>";
@@ -476,12 +483,10 @@ function betBox(bet) {
   bet.legs.forEach(function (leg, i) {
     var isStake = /^stake$/i.test(leg.site);
     var hasUrl = typeof leg.url === "string" && /^https?:\/\//.test(leg.url);
-    var tag = isStake
-      ? '<span class="stake-tag">STAKE</span>'
-      : '<span class="hedge-tag">OTHER SITE (HEDGE)</span>';
+    var tag = isStake ? '<span class="stake-tag">STAKE</span>' : "";
     html += '<div class="leg">';
     html += '<div class="leg-line"><span class="site">' + esc(leg.site) + ":</span> " + esc(leg.outcome) +
-      ' <span class="amount">' + fmt(m.stakes[i]) + '</span> @ <span class="odds">' + leg.odds.toFixed(2) + "</span>" + tag + "</div>";
+      ' <span class="amount">' + fmt(m.stakes[i]) + '</span> @ <span class="odds">' + fmtOdds(leg.odds) + "</span>" + tag + "</div>";
     if (!isStake) {
       html += '<div class="leg-game">Game: ' + esc(bet.event) + (bet.market ? " · " + esc(bet.market) : "") + "</div>";
     }
@@ -491,6 +496,8 @@ function betBox(bet) {
       html += '<a class="btn btn-bet" href="' + esc(leg.url) + '" target="_blank" rel="noopener noreferrer">Bet on ' + esc(leg.site) + "</a>";
       html += '<button class="btn btn-copy" data-copy="' + esc(leg.url) + '">Copy link</button>';
       html += "</div>";
+    } else {
+      html += '<div class="leg-game">No direct link</div>';
     }
     html += "</div>";
   });
@@ -499,8 +506,12 @@ function betBox(bet) {
     : '<span class="loss-text">Loss ' + fmt(-m.profit) + "</span>";
   html += '<div class="summary"><span>Total <b>' + fmt(totalAmount) + '</b></span><span>You get back <b>' + fmt(m.back) +
     "</b></span><span>" + resultText + " (" + (m.pct >= 0 ? "+" : "") + m.pct.toFixed(2) + "%)</span></div>";
-  html += '<div class="checked">Odds last checked: ' + esc(bet.oddsChecked) +
-    ' · Source: <a href="' + esc(bet.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(bet.sourceName) + "</a>" +
+  var sourceHtml = /^https?:\/\//.test(bet.sourceUrl || "")
+    ? '<a href="' + esc(bet.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(bet.sourceName) + "</a>"
+    : esc(bet.sourceName);
+  html += '<div class="checked">' +
+    (bet.oddsChecked ? "Odds last checked: " + esc(bet.oddsChecked) + " · " : "") +
+    "Source: " + sourceHtml +
     (bet.note ? " · " + esc(bet.note) : "") + "</div>";
   html += "</div></article>";
   return html;
@@ -592,34 +603,37 @@ renderAll();
 
 // ---- Auto-refresh: bets.json (same origin, cache-busted) every 60s ----
 var lastUpdatedText = "";
-function validLeg(leg) {
-  if (!leg || !leg.site || !leg.outcome || !(Number(leg.odds) > 1)) return false;
-  var hasUrl = typeof leg.url === "string" && /^https?:\/\//.test(leg.url);
-  // Stake leg must have a bet link; hedge link is optional.
-  return /^stake$/i.test(leg.site) ? hasUrl : (!leg.url || hasUrl);
-}
 function normalizeBets(data) {
   var list = Array.isArray(data) ? data : (data && data.bets);
   if (!Array.isArray(list)) return null;
-  var clean = list.filter(function (bet) {
-    return bet && bet.event && bet.sport && Array.isArray(bet.legs) &&
-      bet.legs.length >= 2 && bet.legs.every(validLeg) &&
-      bet.legs.some(function (l) { return /^stake$/i.test(l.site); });
-  }).map(function (bet) {
+  // No conditions: every bet in bets.json is shown, whatever the sites,
+  // links or arbitrage percentage. Missing fields get safe defaults.
+  var clean = list.filter(function (bet) { return bet && typeof bet === "object"; })
+  .map(function (bet) {
+    var sport = String(bet.sport || "other").trim().toLowerCase().replace(/\s+/g, "-") || "other";
+    if (!SPORTS.some(function (x) { return x.key === sport; })) {
+      SPORTS.push({ key: sport, label: "🎯 " + sport.replace(/-/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }) });
+    }
+    var legs = Array.isArray(bet.legs) ? bet.legs : [];
     return {
-      sport: String(bet.sport).toLowerCase(),
-      event: bet.event,
+      sport: sport,
+      event: bet.event || bet.game || bet.match || "Unknown event",
       league: bet.league || "",
       market: bet.market || "",
-      starts: bet.starts || "",
-      sourceName: bet.sourceName || "himanshuarb",
-      sourceUrl: bet.sourceUrl || "#",
+      starts: bet.starts || bet.start || bet.time || "",
+      sourceName: bet.sourceName || bet.source || "himanshuarb",
+      sourceUrl: bet.sourceUrl || "",
       oddsChecked: bet.oddsChecked || "",
       note: bet.note || "",
       status: bet.status || bet.state || "",
       live: bet.live === true || bet.isLive === true || bet.inPlay === true || bet.inplay === true,
-      legs: bet.legs.map(function (l) {
-        return { site: l.site, outcome: l.outcome, odds: Number(l.odds), url: (typeof l.url === "string" && /^https?:\/\//.test(l.url)) ? l.url : "" };
+      legs: legs.filter(function (l) { return l && typeof l === "object"; }).map(function (l) {
+        return {
+          site: l.site || l.bookmaker || l.book || "Unknown site",
+          outcome: l.outcome || l.name || l.selection || "—",
+          odds: Number(l.odds),
+          url: (typeof (l.url || l.link) === "string" && /^https?:\/\//.test(l.url || l.link)) ? (l.url || l.link) : ""
+        };
       })
     };
   });
@@ -703,7 +717,7 @@ function renderOwn() {
   if (!(total > 0)) problems.push("total amount");
   if (!sOutcome) problems.push("Stake outcome");
   if (!(sOdds > 1)) problems.push("Stake odds above 1.00");
-  if (!/^https:\/\/(www\.)?stake\.com\//i.test(sLink)) problems.push("a direct stake.com bet link");
+  if (sLink && !/^https?:\/\//i.test(sLink)) problems.push("a valid bet link (or leave it empty)");
   if (!site) problems.push("other site name");
   if (!oOutcome) problems.push("other outcome");
   if (!(oOdds > 1)) problems.push("other site odds above 1.00");
@@ -720,18 +734,20 @@ function renderOwn() {
   var m = splitMath(total, legs.map(function (l) { return l.odds; }));
   var verdict = m.pct >= 0
     ? "Profit arbitrage (" + m.pct.toFixed(2) + "%)"
-    : (m.pct >= -1 ? "Small loss within limit (" + m.pct.toFixed(2) + "%)" : "Below the -1.00% limit (" + m.pct.toFixed(2) + "%) — this bet would not be added");
+    : "Loss (" + m.pct.toFixed(2) + "%)";
   var html = '<div class="sites-line"><b>' + esc(game) + "</b> · " + esc(verdict) + "</div>";
   legs.forEach(function (leg, i) {
     html += '<div class="leg"><div class="leg-line"><span class="site">' + esc(leg.site) + ":</span> " +
       esc(leg.outcome) + ' <span class="amount">' + fmt(m.stakes[i]) + '</span> @ <span class="odds">' +
-      leg.odds.toFixed(2) + "</span>" +
+      fmtOdds(leg.odds) + "</span>" +
       (leg.stake ? '<span class="stake-tag">STAKE</span>' : '<span class="hedge-tag">OTHER SITE (HEDGE)</span>') + "</div>";
-    if (leg.stake) {
+    if (leg.stake && leg.url) {
       html += '<div class="leg-link"><a href="' + esc(leg.url) + '" target="_blank" rel="noopener noreferrer">' + esc(leg.url) + "</a></div>";
       html += '<div class="leg-actions"><a class="btn btn-bet" href="' + esc(leg.url) +
         '" target="_blank" rel="noopener noreferrer">Bet on Stake</a>' +
         '<button class="btn btn-copy" data-tool-copy="' + esc(leg.url) + '">Copy link</button></div>';
+    } else if (leg.stake) {
+      html += '<div class="leg-game">No direct link</div>';
     } else {
       html += '<div class="leg-game">Game: ' + esc(game) + "</div>";
     }
