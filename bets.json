@@ -24,13 +24,13 @@
           "site": "22Bet",
           "outcome": "AS Marsa",
           "odds": 5.71,
-          "url": null
+          "url": "https://22bet.com"
         },
         {
           "site": "22Bet",
           "outcome": "Draw",
           "odds": 3.11,
-          "url": null
+          "url": "https://22bet.com"
         }
       ]
     },
@@ -92,13 +92,13 @@
           "site": "888sport",
           "outcome": "Spain",
           "odds": 2.2,
-          "url": null
+          "url": "https://www.888sport.com"
         },
         {
           "site": "Ladbrokes",
           "outcome": "Draw",
           "odds": 3.8,
-          "url": null
+          "url": "https://www.ladbrokes.com"
         }
       ]
     },
