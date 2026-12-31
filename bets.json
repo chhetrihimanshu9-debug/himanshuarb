@@ -1,40 +1,210 @@
 {
   "bets": [
     {
-      "sport": "football",
-      "event": "Al-Ittifaq FC vs Al-Fayha FC",
-      "league": "Saudi Pro League",
-      "market": "1X2",
-      "starts": "2026-12-31T13:10:00.000Z",
+      "sport": "ice hockey",
+      "event": "Fife Flyers vs Belfast Giants",
+      "league": "Elite League",
+      "market": "Regular Time Result",
+      "starts": "2026-12-31T15:00:00.000Z",
       "sourceName": "OddsPapi",
       "sourceUrl": "https://oddspapi.io",
-      "oddsChecked": "2026-12-31T18:14:28+05:30",
-      "note": "Best odds across 262 bookmakers via OddsPapi. Verify odds before betting.",
-      "arbPct": -0.2823,
+      "oddsChecked": "2026-12-31T18:48:48+05:30",
+      "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
+      "arbPct": 0.9986,
       "stakePresent": true,
       "stakeCombo": true,
       "legs": [
         {
           "site": "Stake",
-          "outcome": "Al-Ittifaq FC",
-          "odds": 1.92,
-          "url": "https://stake.com/sports/e/e/e-e/1798722600000-al-ettifaq-al-fayha"
+          "outcome": "Fife Flyers",
+          "odds": 5.6,
+          "url": "https://stake.com/sports/e/e/e-e/1798729200000-fife-flyers-belfast-giants"
         },
         {
-          "site": "betfair-ex",
+          "site": "bet365",
           "outcome": "Draw",
-          "odds": 4.1,
-          "url": "https://www.betfair.com/exchange/plus/en/e/e/e-e-36469307"
+          "odds": 5.5,
+          "url": "https://www.bet365.com/#/AC/B17/C21156043/D19/E27549311/F19/"
+        },
+        {
+          "site": "draftkings",
+          "outcome": "Belfast Giants",
+          "odds": 1.588,
+          "url": "https://sportsbook.draftkings.com/event/35277471"
+        }
+      ]
+    },
+    {
+      "sport": "rugby",
+      "event": "Gloucester Rugby vs Bristol Bears",
+      "league": "English Premiership",
+      "market": "1X2",
+      "starts": "2027-01-01T19:45:00.000Z",
+      "sourceName": "OddsPapi",
+      "sourceUrl": "https://oddspapi.io",
+      "oddsChecked": "2026-12-31T18:50:40+05:30",
+      "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
+      "arbPct": -0.0333,
+      "stakePresent": true,
+      "stakeCombo": true,
+      "legs": [
+        {
+          "site": "Stake",
+          "outcome": "Draw",
+          "odds": 23.0,
+          "url": "https://stake.com/sports/e/e/e-e/46979857-gloucester-rugby-bristol-bears"
         },
         {
           "site": "betfair-ex",
-          "outcome": "Al-Fayha FC",
-          "odds": 4.2,
-          "url": "https://www.betfair.com/exchange/plus/en/e/e/e-e-36469307"
+          "outcome": "Gloucester Rugby",
+          "odds": 1.49,
+          "url": "https://www.betfair.com/exchange/plus/en/e/e/e-e-36478250"
+        },
+        {
+          "site": "betway",
+          "outcome": "Bristol Bears",
+          "odds": 3.5,
+          "url": "https://betway.com/g/en/sports/evt/17642720"
+        }
+      ]
+    },
+    {
+      "sport": "ice hockey",
+      "event": "Glasgow Clan vs Dundee Stars",
+      "league": "Elite League",
+      "market": "Regular Time Result",
+      "starts": "2026-12-31T15:00:00.000Z",
+      "sourceName": "OddsPapi",
+      "sourceUrl": "https://oddspapi.io",
+      "oddsChecked": "2026-12-31T18:48:52+05:30",
+      "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
+      "arbPct": -0.0775,
+      "stakePresent": true,
+      "stakeCombo": true,
+      "legs": [
+        {
+          "site": "Stake",
+          "outcome": "Dundee Stars",
+          "odds": 6.6,
+          "url": "https://stake.com/sports/e/e/e-e/1798729200000-glasgow-clan-dundee-stars"
+        },
+        {
+          "site": "draftkings",
+          "outcome": "Glasgow Clan",
+          "odds": 1.465,
+          "url": "https://sportsbook.draftkings.com/event/35277472"
+        },
+        {
+          "site": "bet365",
+          "outcome": "Draw",
+          "odds": 6.0,
+          "url": "https://www.bet365.com/#/AC/B17/C21156043/D19/E27549312/F19/"
+        }
+      ]
+    },
+    {
+      "sport": "ice hockey",
+      "event": "Latvia U20 vs Switzerland U20",
+      "league": "U20 World Championship",
+      "market": "Regular Time Result",
+      "starts": "2026-12-31T18:00:00.000Z",
+      "sourceName": "OddsPapi",
+      "sourceUrl": "https://oddspapi.io",
+      "oddsChecked": "2026-12-31T18:49:01+05:30",
+      "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
+      "arbPct": -0.2481,
+      "stakePresent": true,
+      "stakeCombo": true,
+      "legs": [
+        {
+          "site": "Stake",
+          "outcome": "Latvia U20",
+          "odds": 4.7,
+          "url": "https://stake.com/sports/e/e/e-e/1798740000000-latvia-switzerland"
+        },
+        {
+          "site": "bet365",
+          "outcome": "Draw",
+          "odds": 5.5,
+          "url": "https://www.bet365.com/#/AC/B17/C21188993/D19/E27380392/F19/"
+        },
+        {
+          "site": "draftkings",
+          "outcome": "Switzerland U20",
+          "odds": 1.645,
+          "url": "https://sportsbook.draftkings.com/event/35271647"
+        }
+      ]
+    },
+    {
+      "sport": "football",
+      "event": "Kashima Antlers vs Gamba Osaka",
+      "league": "Emperor Cup",
+      "market": "Full Time Result",
+      "starts": "2027-01-01T04:45:00.000Z",
+      "sourceName": "OddsPapi",
+      "sourceUrl": "https://oddspapi.io",
+      "oddsChecked": "2026-12-31T18:45:51+05:30",
+      "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
+      "arbPct": -0.5273,
+      "stakePresent": true,
+      "stakeCombo": true,
+      "legs": [
+        {
+          "site": "Stake",
+          "outcome": "Draw",
+          "odds": 3.25,
+          "url": "https://stake.com/sports/e/e/e-e/1798778700000-kashima-antlers-gamba-osaka"
+        },
+        {
+          "site": "winamax.es",
+          "outcome": "Kashima Antlers",
+          "odds": 2.25,
+          "url": null
+        },
+        {
+          "site": "asports.bet",
+          "outcome": "Gamba Osaka",
+          "odds": 3.95,
+          "url": "https://www.pinnacle.com/en/e/e/e/1642663383"
+        }
+      ]
+    },
+    {
+      "sport": "football",
+      "event": "Auckland FC vs Adelaide United FC",
+      "league": "A-League",
+      "market": "Full Time Result",
+      "starts": "2027-01-01T04:00:00.000Z",
+      "sourceName": "OddsPapi",
+      "sourceUrl": "https://oddspapi.io",
+      "oddsChecked": "2026-12-31T18:45:22+05:30",
+      "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
+      "arbPct": -0.8649,
+      "stakePresent": true,
+      "stakeCombo": true,
+      "legs": [
+        {
+          "site": "Stake",
+          "outcome": "Draw",
+          "odds": 3.7,
+          "url": "https://stake.com/sports/e/e/e-e/1798776000000-auckland-fc-adelaide-united"
+        },
+        {
+          "site": "draftkings-predictions",
+          "outcome": "Auckland FC",
+          "odds": 2.273,
+          "url": null
+        },
+        {
+          "site": "atg.se",
+          "outcome": "Adelaide United FC",
+          "odds": 3.35,
+          "url": "https://www.atg.se/sport/football#event/1028404469"
         }
       ]
     }
   ],
-  "updatedAt": "2026-12-31T18:46:52.545403+05:30",
-  "sourceNote": "Synced from himanshuarb scanner + APIs."
+  "updatedAt": "2026-12-31T18:51:00+05:30",
+  "sourceNote": "OddsPapi multi-sport scan (football, basketball, tennis, ice hockey, esports, handball, volleyball, table tennis, rugby, cricket). Stake one side, hedge any casino/bookmaker. Verify odds before betting."
 }
