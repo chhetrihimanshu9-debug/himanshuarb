@@ -163,7 +163,7 @@
 <header>
   <div>
     <div class="logo">himanshu<span>arb</span></div>
-    <div class="tagline">Sports arbitrage scanner — Stake on one side, hedge on another site</div>
+    <div class="tagline">Sports arbitrage scanner — Stake on one side, hedge only on trusted sites</div>
   </div>
   <div class="snapshot-badge" id="refreshBadge"><span class="refresh-dot"></span>Auto-refresh on · updates every 15s</div>
 </header>
@@ -175,7 +175,7 @@
   </aside>
   <div class="content">
 <main class="main-top">
-  <div class="warning">⚠️ Odds change fast. Only bets with Stake on one side, a hedge on another site, and -1.00% or better (profit, break-even or maximum 1% small loss) are shown. Always verify the odds on Stake and the other site before placing any bet. Amounts below are calculated from the odds shown.</div>
+  <div class="warning">⚠️ Odds change fast. Only bets with Stake on one side, a hedge only on trusted sites (Bet365, Pinnacle, Betfair Exchange, 1xBet, DraftKings, William Hill, Betway, Unibet, Melbet, BC.Game, Roobet, Cloudbet, Parimatch), and -1.00% or better (profit, break-even or maximum 1% small loss) are shown. Always verify the odds on Stake and the other site before placing any bet. Amounts below are calculated from the odds shown.</div>
 
   <div class="controls">
     <label for="customAmount">Total bet amount (₹)</label>
@@ -234,7 +234,7 @@
     <details class="tool">
       <summary><span class="tool-icon">🏛</span> Which sites are covered <span class="chev">⌄</span></summary>
       <div class="tool-body">
-        <p>Every scan checks these 28 sources, plus direct bookmaker pages when needed to verify odds. Only qualifying bets are shown: Stake on one side, hedge on another site, and arbitrage -1.00% or better (profit, break-even or maximum 1% small loss).</p>
+        <p>Every scan checks these 28 sources, plus direct bookmaker pages when needed to verify odds. Only qualifying bets are shown: Stake on one side, hedge only on trusted sites, and arbitrage -1.00% or better. Small/unknown sites are removed (profit, break-even or maximum 1% small loss).</p>
         <div class="source-chips" id="sourceChips"></div>
       </div>
     </details>
@@ -606,8 +606,10 @@ var lastUpdatedText = "";
 function normalizeBets(data) {
   var list = Array.isArray(data) ? data : (data && data.bets);
   if (!Array.isArray(list)) return null;
-  // Conditions restored: only bets with Stake on one side, a hedge on
-  // another site, and arbitrage -1.00% or better are shown.
+  // Trusted sites only: Stake compulsory, hedge only at most-trusted
+  // bookmakers/casinos, arbitrage -1.00% or better. Small/unknown sites removed.
+  var TRUSTED_SITES = {stake:1,stakecom:1,bet365:1,pinnacle:1,betfairex:1,betfairexchange:1,betfair:1,"1xbet":1,draftkings:1,williamhill:1,betway:1,unibet:1,melbet:1,bcgame:1,roobet:1,cloudbet:1,parimatch:1};
+  function isTrustedSite(site){return !!TRUSTED_SITES[String(site||"").toLowerCase().replace(/[^a-z0-9]/g,"")];}
   var clean = list.filter(function (bet) { return bet && typeof bet === "object"; })
   .map(function (bet) {
     var sport = String(bet.sport || "other").trim().toLowerCase().replace(/\s+/g, "-") || "other";
@@ -641,6 +643,7 @@ function normalizeBets(data) {
     var hasStake = bet.legs.some(function (l) { return /^stake(\.com)?$/i.test(String(l.site || "").trim()); });
     var hasHedge = bet.legs.some(function (l) { return !/^stake(\.com)?$/i.test(String(l.site || "").trim()); });
     if (!hasStake || !hasHedge) return false;
+    if (!bet.legs.every(function (l) { return isTrustedSite(l.site); })) return false;
     if (bet.legs.some(function (l) { return !(l.odds > 1); })) return false;
     return betMath(bet, 10000).pct >= -1.0 - 1e-9;
   });
