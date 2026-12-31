@@ -271,8 +271,42 @@
      "amount": 3282.65
     }
    ]
+  },
+  {
+   "sport": "rugby",
+   "event": "Gloucester Rugby vs Bristol Bears",
+   "league": "English Premiership",
+   "market": "1X2",
+   "starts": "2027-01-01T19:45:00.000Z",
+   "sourceName": "OddsPapi",
+   "sourceUrl": "https://oddspapi.io",
+   "oddsChecked": "2026-12-31T18:50:40+05:30",
+   "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
+   "arbPct": -0.0333,
+   "stakePresent": true,
+   "stakeCombo": true,
+   "legs": [
+    {
+     "site": "Stake",
+     "outcome": "Draw",
+     "odds": 23.0,
+     "url": "https://stake.jp/sports/e/e/e-e/46979857-gloucester-rugby-bristol-bears"
+    },
+    {
+     "site": "betfair-ex",
+     "outcome": "Gloucester Rugby",
+     "odds": 1.49,
+     "url": "https://www.betfair.com/exchange/plus/en/e/e/e-e-36478250"
+    },
+    {
+     "site": "betway",
+     "outcome": "Bristol Bears",
+     "odds": 3.5,
+     "url": "https://betway.com/g/en/sports/evt/17642720"
+    }
+   ]
   }
  ],
- "updatedAt": "2026-12-31T17:44:16.123445Z",
+ "updatedAt": "2026-12-31T17:52:16.666031Z",
  "sourceNote": "Synced from himanshuarb scanner + APIs."
 }
