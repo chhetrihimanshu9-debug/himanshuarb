@@ -1,74 +1,102 @@
 {
- "bets": [
-  {
-   "sport": "rugby",
-   "event": "Gloucester Rugby vs Bristol Bears",
-   "league": "English Premiership",
-   "market": "1X2",
-   "starts": "2027-01-01T19:45:00.000Z",
-   "sourceName": "OddsPapi",
-   "sourceUrl": "https://oddspapi.io",
-   "oddsChecked": "2026-12-31T18:50:40+05:30",
-   "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
-   "arbPct": -0.0333,
-   "stakePresent": true,
-   "stakeCombo": true,
-   "legs": [
+  "bets": [
     {
-     "site": "Stake",
-     "outcome": "Draw",
-     "odds": 23.0,
-     "url": "https://stake.jp/sports/e/e/e-e/46979857-gloucester-rugby-bristol-bears"
+      "sport": "ice hockey",
+      "event": "Linkopings HC vs Frolunda HC",
+      "league": "Sweden SHL",
+      "market": "Total goals 5.5",
+      "starts": "2027-01-02T17:00:00.000Z",
+      "sourceName": "Surebet.com",
+      "sourceUrl": "https://en.surebet.com/surebets",
+      "oddsChecked": "2026-12-31T22:45:00+05:30",
+      "note": "Stake Total (Incl. Overtime and Penalties) - confirm Bet365 settles the same way. Verify odds before betting.",
+      "arbPct": 0.9091,
+      "stakePresent": true,
+      "stakeCombo": true,
+      "legs": [
+        {
+          "site": "Stake",
+          "outcome": "Over 5.5",
+          "odds": 2.22,
+          "url": "https://stake.jp/sports/ice-hockey/sweden/shl/1798909200000-linkopings-hc-frolunda-hc"
+        },
+        {
+          "site": "bet365",
+          "outcome": "Under 5.5",
+          "odds": 1.85,
+          "url": "https://www.bet365.com/#/AC/B17/C21191202/D19/E27550899/F19/I0/"
+        }
+      ]
     },
     {
-     "site": "betfair-ex",
-     "outcome": "Gloucester Rugby",
-     "odds": 1.49,
-     "url": "https://www.betfair.com/exchange/plus/en/e/e/e-e-36478250"
+      "sport": "rugby",
+      "event": "Gloucester Rugby vs Bristol Bears",
+      "league": "English Premiership",
+      "market": "1X2",
+      "starts": "2027-01-01T19:45:00.000Z",
+      "sourceName": "OddsPapi",
+      "sourceUrl": "https://oddspapi.io",
+      "oddsChecked": "2026-12-31T18:50:40+05:30",
+      "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
+      "arbPct": -0.0333,
+      "stakePresent": true,
+      "stakeCombo": true,
+      "legs": [
+        {
+          "site": "Stake",
+          "outcome": "Draw",
+          "odds": 23.0,
+          "url": "https://stake.jp/sports/e/e/e-e/46979857-gloucester-rugby-bristol-bears"
+        },
+        {
+          "site": "betfair-ex",
+          "outcome": "Gloucester Rugby",
+          "odds": 1.49,
+          "url": "https://www.betfair.com/exchange/plus/en/e/e/e-e-36478250"
+        },
+        {
+          "site": "betway",
+          "outcome": "Bristol Bears",
+          "odds": 3.5,
+          "url": "https://betway.com/g/en/sports/evt/17642720"
+        }
+      ]
     },
     {
-     "site": "betway",
-     "outcome": "Bristol Bears",
-     "odds": 3.5,
-     "url": "https://betway.com/g/en/sports/evt/17642720"
+      "sport": "ice hockey",
+      "event": "Latvia U20 vs Switzerland U20",
+      "league": "U20 World Championship",
+      "market": "Regular Time Result",
+      "starts": "2026-12-31T18:00:00.000Z",
+      "sourceName": "OddsPapi",
+      "sourceUrl": "https://oddspapi.io",
+      "oddsChecked": "2026-12-31T18:49:01+05:30",
+      "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
+      "arbPct": -0.2481,
+      "stakePresent": true,
+      "stakeCombo": true,
+      "legs": [
+        {
+          "site": "Stake",
+          "outcome": "Latvia U20",
+          "odds": 4.7,
+          "url": "https://stake.jp/sports/e/e/e-e/1798740000000-latvia-switzerland"
+        },
+        {
+          "site": "bet365",
+          "outcome": "Draw",
+          "odds": 5.5,
+          "url": "https://www.bet365.com/#/AC/B17/C21188993/D19/E27380392/F19/"
+        },
+        {
+          "site": "draftkings",
+          "outcome": "Switzerland U20",
+          "odds": 1.645,
+          "url": "https://sportsbook.draftkings.com/event/35271647"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "sport": "ice hockey",
-   "event": "Latvia U20 vs Switzerland U20",
-   "league": "U20 World Championship",
-   "market": "Regular Time Result",
-   "starts": "2026-12-31T18:00:00.000Z",
-   "sourceName": "OddsPapi",
-   "sourceUrl": "https://oddspapi.io",
-   "oddsChecked": "2026-12-31T18:49:01+05:30",
-   "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
-   "arbPct": -0.2481,
-   "stakePresent": true,
-   "stakeCombo": true,
-   "legs": [
-    {
-     "site": "Stake",
-     "outcome": "Latvia U20",
-     "odds": 4.7,
-     "url": "https://stake.jp/sports/e/e/e-e/1798740000000-latvia-switzerland"
-    },
-    {
-     "site": "bet365",
-     "outcome": "Draw",
-     "odds": 5.5,
-     "url": "https://www.bet365.com/#/AC/B17/C21188993/D19/E27380392/F19/"
-    },
-    {
-     "site": "draftkings",
-     "outcome": "Switzerland U20",
-     "odds": 1.645,
-     "url": "https://sportsbook.draftkings.com/event/35271647"
-    }
-   ]
-  }
- ],
- "updatedAt": "2026-12-31T17:02:37.888052Z",
- "sourceNote": "Synced from himanshuarb scanner + APIs."
+  ],
+  "updatedAt": "2026-12-31T17:16:53.097262Z",
+  "sourceNote": "Synced from himanshuarb scanner + APIs."
 }
