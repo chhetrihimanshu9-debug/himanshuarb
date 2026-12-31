@@ -58,6 +58,7 @@
   .stake-tag { background: linear-gradient(90deg, #0891b2, #14b8a6); color: #ffffff; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
   .hedge-tag { background: rgba(148,163,184,.16); color: #cbd5e1; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
   .leg-link { font-size: 12px; margin-top: 4px; user-select: all; }
+  .leg-game { font-size: 13px; color: #cbd5e1; margin-top: 4px; }
   .leg-actions { display: flex; gap: 8px; margin-top: 7px; flex-wrap: wrap; }
   .btn { border-radius: 8px; padding: 7px 13px; font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-block; }
   .btn-bet { background: linear-gradient(90deg, #0891b2, #14b8a6); color: #ffffff; border: 1px solid rgba(34,211,238,.7); box-shadow: 0 6px 18px rgba(8,145,178,.3); }
@@ -185,17 +186,25 @@ function betBox(bet) {
   html += '<div class="sites-line">Bet on these sites: ' + esc(sites.join(" + ")) + "</div>";
 
   bet.legs.forEach(function (leg, i) {
-    var tag = leg.site === "Stake"
+    var isStake = /^stake$/i.test(leg.site);
+    var hasUrl = typeof leg.url === "string" && /^https?:\/\//.test(leg.url);
+    var tag = isStake
       ? '<span class="stake-tag">STAKE</span>'
       : '<span class="hedge-tag">OTHER SITE (HEDGE)</span>';
     html += '<div class="leg">';
     html += '<div class="leg-line"><span class="site">' + esc(leg.site) + ":</span> " + esc(leg.outcome) +
       ' <span class="amount">' + fmt(m.stakes[i]) + '</span> @ <span class="odds">' + leg.odds.toFixed(2) + "</span>" + tag + "</div>";
-    html += '<div class="leg-link"><a href="' + esc(leg.url) + '" target="_blank" rel="noopener noreferrer">' + esc(leg.url) + "</a></div>";
-    html += '<div class="leg-actions">';
-    html += '<a class="btn btn-bet" href="' + esc(leg.url) + '" target="_blank" rel="noopener noreferrer">Bet on ' + esc(leg.site) + "</a>";
-    html += '<button class="btn btn-copy" data-copy="' + esc(leg.url) + '">Copy link</button>';
-    html += "</div></div>";
+    if (!isStake) {
+      html += '<div class="leg-game">Game: ' + esc(bet.event) + (bet.market ? " · " + esc(bet.market) : "") + "</div>";
+    }
+    if (hasUrl) {
+      html += '<div class="leg-link"><a href="' + esc(leg.url) + '" target="_blank" rel="noopener noreferrer">' + esc(leg.url) + "</a></div>";
+      html += '<div class="leg-actions">';
+      html += '<a class="btn btn-bet" href="' + esc(leg.url) + '" target="_blank" rel="noopener noreferrer">Bet on ' + esc(leg.site) + "</a>";
+      html += '<button class="btn btn-copy" data-copy="' + esc(leg.url) + '">Copy link</button>';
+      html += "</div>";
+    }
+    html += "</div>";
   });
 
   var resultText = m.profit >= 0
@@ -266,8 +275,10 @@ renderAll();
 // ---- Auto-refresh: bets.json (same origin, cache-busted) every 60s ----
 var lastUpdatedText = "";
 function validLeg(leg) {
-  return leg && leg.site && leg.outcome && Number(leg.odds) > 1 &&
-    typeof leg.url === "string" && /^https?:\/\//.test(leg.url);
+  if (!leg || !leg.site || !leg.outcome || !(Number(leg.odds) > 1)) return false;
+  var hasUrl = typeof leg.url === "string" && /^https?:\/\//.test(leg.url);
+  // Stake leg must have a bet link; hedge link is optional.
+  return /^stake$/i.test(leg.site) ? hasUrl : (!leg.url || hasUrl);
 }
 function normalizeBets(data) {
   var list = Array.isArray(data) ? data : (data && data.bets);
@@ -288,7 +299,7 @@ function normalizeBets(data) {
       oddsChecked: bet.oddsChecked || "",
       note: bet.note || "",
       legs: bet.legs.map(function (l) {
-        return { site: l.site, outcome: l.outcome, odds: Number(l.odds), url: l.url };
+        return { site: l.site, outcome: l.outcome, odds: Number(l.odds), url: (typeof l.url === "string" && /^https?:\/\//.test(l.url)) ? l.url : "" };
       })
     };
   });
