@@ -165,7 +165,7 @@
     <div class="logo">himanshu<span>arb</span></div>
     <div class="tagline">Sports arbitrage scanner — all bets shown, no conditions</div>
   </div>
-  <div class="snapshot-badge" id="refreshBadge"><span class="refresh-dot"></span>Auto-refresh on · updates every 60s</div>
+  <div class="snapshot-badge" id="refreshBadge"><span class="refresh-dot"></span>Auto-refresh on · updates every 15s</div>
 </header>
 
 <div class="layout">
@@ -257,7 +257,7 @@
   </div>
 </div>
 
-<footer>himanshuarb — for review only. Bets auto-refresh every 60 seconds. Verify odds before betting.</footer>
+<footer>himanshuarb — for review only. Bets auto-refresh every 15 seconds. Verify odds before betting.</footer>
 
 <script>
 var SPORTS = [
@@ -601,7 +601,7 @@ function renderAll() {
 }
 renderAll();
 
-// ---- Auto-refresh: bets.json (same origin, cache-busted) every 60s ----
+// ---- Auto-refresh: bets.json (same origin, cache-busted) every 15s ----
 var lastUpdatedText = "";
 function normalizeBets(data) {
   var list = Array.isArray(data) ? data : (data && data.bets);
@@ -673,10 +673,10 @@ function refreshBets() {
     })
     .catch(function () {
       var note = document.getElementById("sourceNote");
-      if (note) note.textContent = "Could not fetch fresh bets. Auto-refresh will retry in 60 seconds.";
+      if (note) note.textContent = "Could not fetch fresh bets. Auto-refresh will retry in 15 seconds.";
     });
 }
-setInterval(refreshBets, 60000);
+setInterval(refreshBets, 15000);
 refreshBets();
 
 // ---- Tools & help ----
