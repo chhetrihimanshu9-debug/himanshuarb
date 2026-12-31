@@ -210,7 +210,7 @@
           <div class="field"><label for="ownTotal">Total amount (₹)</label><input id="ownTotal" type="number" min="1" step="any" value="10000"></div>
           <div class="field"><label for="ownStakeOutcome">Stake outcome</label><input id="ownStakeOutcome" type="text" placeholder="e.g. India"></div>
           <div class="field"><label for="ownStakeOdds">Stake odds</label><input id="ownStakeOdds" type="number" min="1.01" step="any" placeholder="e.g. 2.10"></div>
-          <div class="field full"><label for="ownStakeLink">Stake bet link (optional)</label><input id="ownStakeLink" type="url" placeholder="https://stake.com/sports/..."></div>
+          <div class="field full"><label for="ownStakeLink">Stake bet link (optional)</label><input id="ownStakeLink" type="url" placeholder="https://stake.jp/sports/..."></div>
           <div class="field"><label for="ownSite">Other site name</label><input id="ownSite" type="text" placeholder="e.g. 1xBet"></div>
           <div class="field"><label for="ownOtherOutcome">Other outcome</label><input id="ownOtherOutcome" type="text" placeholder="e.g. Australia"></div>
           <div class="field"><label for="ownOtherOdds">Other site odds</label><input id="ownOtherOdds" type="number" min="1.01" step="any" placeholder="e.g. 2.05"></div>
@@ -448,7 +448,7 @@ function outcomeLabel(bet, leg, home, away) {
   return leg.outcome;
 }
 var SITE_HOME = {
-  stake: "https://stake.com/sports", stakecom: "https://stake.com/sports",
+  stake: "https://stake.jp/sports", stakecom: "https://stake.jp/sports", stakejp: "https://stake.jp/sports",
   bet365: "https://www.bet365.com", pinnacle: "https://www.pinnacle.com",
   betfairex: "https://www.betfair.com/exchange", betfairexchange: "https://www.betfair.com/exchange",
   betfair: "https://www.betfair.com/exchange", "1xbet": "https://1xbet.com",
@@ -457,8 +457,12 @@ var SITE_HOME = {
   bcgame: "https://bc.game/sports", roobet: "https://roobet.com/sports",
   cloudbet: "https://www.cloudbet.com", parimatch: "https://parimatch.com"
 };
+function stakeJp(url) {
+  // Himanshu uses stake.jp: rewrite any stake.com link host to stake.jp
+  return String(url || "").replace(/^https?:\/\/(www\.)?stake\.com(?=[\/?#]|$)/i, "https://stake.jp");
+}
 function legLink(leg) {
-  if (typeof leg.url === "string" && /^https?:\/\//.test(leg.url)) return leg.url;
+  if (typeof leg.url === "string" && /^https?:\/\//.test(leg.url)) return stakeJp(leg.url);
   var key = String(leg.site || "").toLowerCase().replace(/[^a-z0-9]/g, "");
   return SITE_HOME[key] || "";
 }
@@ -634,7 +638,7 @@ function normalizeBets(data) {
   if (!Array.isArray(list)) return null;
   // Trusted sites only: Stake compulsory, hedge only at most-trusted
   // bookmakers/casinos, arbitrage -1.00% or better. Small/unknown sites removed.
-  var TRUSTED_SITES = {stake:1,stakecom:1,bet365:1,pinnacle:1,betfairex:1,betfairexchange:1,betfair:1,"1xbet":1,draftkings:1,williamhill:1,betway:1,unibet:1,melbet:1,bcgame:1,roobet:1,cloudbet:1,parimatch:1};
+  var TRUSTED_SITES = {stake:1,stakecom:1,stakejp:1,bet365:1,pinnacle:1,betfairex:1,betfairexchange:1,betfair:1,"1xbet":1,draftkings:1,williamhill:1,betway:1,unibet:1,melbet:1,bcgame:1,roobet:1,cloudbet:1,parimatch:1};
   function isTrustedSite(site){return !!TRUSTED_SITES[String(site||"").toLowerCase().replace(/[^a-z0-9]/g,"")];}
   var clean = list.filter(function (bet) { return bet && typeof bet === "object"; })
   .map(function (bet) {
@@ -660,7 +664,7 @@ function normalizeBets(data) {
           site: l.site || l.bookmaker || l.book || "Unknown site",
           outcome: l.outcome || l.name || l.selection || "—",
           odds: Number(l.odds),
-          url: (typeof (l.url || l.link) === "string" && /^https?:\/\//.test(l.url || l.link)) ? (l.url || l.link) : ""
+          url: (typeof (l.url || l.link) === "string" && /^https?:\/\//.test(l.url || l.link)) ? stakeJp(l.url || l.link) : ""
         };
       })
     };
