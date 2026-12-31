@@ -8,8 +8,8 @@
       "starts": "2027-01-02T13:00:00.000Z",
       "sourceName": "Oddspedia Sure Bets",
       "sourceUrl": "https://oddspedia.com/surebets",
-      "oddsChecked": "2026-12-31T20:05:00+05:30",
-      "note": "Stake away 2.20 re-verified on Stake match page ~20:05 IST 31 Dec 2026. 1xBet home/draw odds are as shown on Oddspedia; 1xBet was geo-blocked from the scanner browser, so verify 1xBet odds before betting.",
+      "oddsChecked": "2026-12-31T20:12:00+05:30",
+      "note": "Odds rechecked 31 Dec 2026 ~20:10 IST: still listed on Oddspedia at same odds, hedge book now shown as 22Bet (was 1xBet); Stake page confirms Stade Tunisien 2.20. Verify 22Bet odds before betting.",
       "arbPct": 5.12812785068657,
       "stakePresent": true,
       "stakeCombo": true,
@@ -21,13 +21,13 @@
           "url": "https://stake.com/sports/soccer/tunisia/ligue-1/1798894800000-avenir-s-marsa-stade-tunisien"
         },
         {
-          "site": "1xBet",
+          "site": "22Bet",
           "outcome": "AS Marsa",
           "odds": 5.71,
           "url": null
         },
         {
-          "site": "1xBet",
+          "site": "22Bet",
           "outcome": "Draw",
           "odds": 3.11,
           "url": null
@@ -65,6 +65,40 @@
           "outcome": "Belfast Giants",
           "odds": 1.588,
           "url": "https://sportsbook.draftkings.com/event/35277471"
+        }
+      ]
+    },
+    {
+      "sport": "football",
+      "event": "Spain vs France",
+      "league": "UEFA Nations League",
+      "market": "1X2",
+      "starts": "2027-03-25T19:45:00.000Z",
+      "sourceName": "Oddspedia Sure Bets",
+      "sourceUrl": "https://oddspedia.com/surebets",
+      "oddsChecked": "2026-12-31T20:12:00+05:30",
+      "note": "Found on Oddspedia Sure Bets 31 Dec 2026; direct Stake match link found by searching stake.com and France 3.55 confirmed on the Stake match page. Verify 888sport and Ladbrokes odds before betting.",
+      "arbPct": 0.06068779501011701,
+      "stakePresent": true,
+      "stakeCombo": true,
+      "legs": [
+        {
+          "site": "Stake",
+          "outcome": "France",
+          "odds": 3.55,
+          "url": "https://stake.com/sports/soccer/international/uefa-nations-league/1806003900000-spain-france"
+        },
+        {
+          "site": "888sport",
+          "outcome": "Spain",
+          "odds": 2.2,
+          "url": null
+        },
+        {
+          "site": "Ladbrokes",
+          "outcome": "Draw",
+          "odds": 3.8,
+          "url": null
         }
       ]
     },
@@ -191,7 +225,7 @@
           "site": "Winamax",
           "outcome": "Kashima Antlers",
           "odds": 2.25,
-          "url": null
+          "url": "https://www.winamax.fr"
         },
         {
           "site": "asports.bet",
@@ -224,7 +258,7 @@
           "site": "Betfair Exchange",
           "outcome": "Sohar",
           "odds": 3.35,
-          "url": null
+          "url": "https://www.betfair.com/exchange/plus/"
         },
         {
           "site": "Bet3000",
@@ -257,7 +291,7 @@
           "site": "DraftKings Predictions",
           "outcome": "Auckland FC",
           "odds": 2.273,
-          "url": null
+          "url": "https://sportsbook.draftkings.com"
         },
         {
           "site": "ATG",
@@ -270,6 +304,6 @@
       "stakeCombo": true
     }
   ],
-  "updatedAt": "2026-12-31T14:36:59.225638Z",
+  "updatedAt": "2026-12-31T14:44:55Z",
   "sourceNote": "Synced from himanshuarb scanner + APIs."
 }
