@@ -106,6 +106,32 @@
     .team { font-size: 16px; }
     .profit-strip .pct { font-size: 15px; }
   }
+  .tools { margin-top: 26px; }
+  .tools h2 { font-size: 17px; color: #ffffff; }
+  .tools .tools-sub { color: #94a3b8; font-size: 13px; margin: 3px 0 12px; }
+  details.tool { background: linear-gradient(180deg, #111c30, #0e1729); border: 1px solid rgba(56,189,248,.35); border-radius: 14px; margin-bottom: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.3); overflow: hidden; }
+  details.tool.warn-tool { background: linear-gradient(180deg, #3a2f10, #2b230c); border-color: rgba(245,158,11,.55); }
+  details.tool summary { list-style: none; cursor: pointer; padding: 15px 16px; font-size: 16px; font-weight: 800; color: #ffffff; display: flex; align-items: center; gap: 10px; }
+  details.tool summary::-webkit-details-marker { display: none; }
+  details.tool summary .chev { margin-left: auto; color: #94a3b8; transition: transform .2s; }
+  details.tool[open ] summary .chev { transform: rotate(180deg); }
+  .tool-icon { color: #22d3ee; font-weight: 900; }
+  .warn-tool .tool-icon { color: #fbbf24; }
+  .tool-body { padding: 0 16px 16px; color: #cbd5e1; font-size: 13px; }
+  .tool-body p { margin-bottom: 12px; color: #a5b4c9; }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field-grid .full { grid-column: 1 / -1; }
+  .field label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: #94a3b8; margin-bottom: 5px; }
+  .field input { width: 100%; background: #0b1220; border: 1px solid rgba(148,163,184,.4); color: #ffffff; border-radius: 8px; padding: 9px 10px; font-size: 14px; outline: none; }
+  .field input:focus { border-color: #22d3ee; box-shadow: 0 0 0 2px rgba(34,211,238,.25); }
+  .tool-result { margin-top: 14px; }
+  .tool-result:empty { display: none; }
+  .tool-error { color: #fbbf24; font-weight: 700; }
+  .source-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .source-chip { background: #16233c; border: 1px solid rgba(148,163,184,.35); color: #e2e8f0; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; }
+  .warn-list { margin-left: 18px; color: #fde68a; }
+  .warn-list li { margin-bottom: 7px; }
+  @media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
   footer { color: #7d8da6; font-size: 12px; text-align: center; padding: 18px 12px 30px; }
   @media (max-width: 560px) { .custom-amount { margin-left: 0; } .match { font-size: 15px; } }
 </style>
@@ -135,6 +161,66 @@
   <div class="source-note" id="sourceNote">Loading latest bets…</div>
   <nav class="sports-bar" id="sportsBar" aria-label="Sports"></nav>
   <div id="sections"></div>
+
+  <section class="tools" aria-label="Tools and help">
+    <h2>Tools &amp; help</h2>
+    <div class="tools-sub">Open only what you need — the bets above are the main thing.</div>
+
+    <details class="tool">
+      <summary><span class="tool-icon">＋</span> Check your own odds <span class="chev">⌄</span></summary>
+      <div class="tool-body">
+        <p>Enter Stake odds for one side with its direct Stake bet link, and another bookmaker's odds for the other side — no link needed there, only the site name and the game name. Another sport is added only when its arbitrage is -1.00% or better. This preview stays in your browser and is not saved.</p>
+        <div class="field-grid">
+          <div class="field full"><label for="ownGame">Game name</label><input id="ownGame" type="text" placeholder="e.g. India vs Australia"></div>
+          <div class="field"><label for="ownTotal">Total amount (₹)</label><input id="ownTotal" type="number" min="1" step="any" value="10000"></div>
+          <div class="field"><label for="ownStakeOutcome">Stake outcome</label><input id="ownStakeOutcome" type="text" placeholder="e.g. India"></div>
+          <div class="field"><label for="ownStakeOdds">Stake odds</label><input id="ownStakeOdds" type="number" min="1.01" step="any" placeholder="e.g. 2.10"></div>
+          <div class="field full"><label for="ownStakeLink">Stake bet link</label><input id="ownStakeLink" type="url" placeholder="https://stake.com/sports/..."></div>
+          <div class="field"><label for="ownSite">Other site name</label><input id="ownSite" type="text" placeholder="e.g. 1xBet"></div>
+          <div class="field"><label for="ownOtherOutcome">Other outcome</label><input id="ownOtherOutcome" type="text" placeholder="e.g. Australia"></div>
+          <div class="field"><label for="ownOtherOdds">Other site odds</label><input id="ownOtherOdds" type="number" min="1.01" step="any" placeholder="e.g. 2.05"></div>
+          <div class="field"><label for="ownDrawOdds">Draw odds (optional)</label><input id="ownDrawOdds" type="number" min="1.01" step="any" placeholder="Leave blank for 2-way"></div>
+        </div>
+        <div class="tool-result" id="ownResult" aria-live="polite"></div>
+      </div>
+    </details>
+
+    <details class="tool">
+      <summary><span class="tool-icon">🧮</span> Quick calculator <span class="chev">⌄</span></summary>
+      <div class="tool-body">
+        <p>Enter odds only — see the amount for each side and your final profit or loss instantly, without saving.</p>
+        <div class="field-grid">
+          <div class="field"><label for="calcTotal">Total amount (₹)</label><input id="calcTotal" type="number" min="1" step="any" value="10000"></div>
+          <div class="field"><label for="calcOdds1">Odds 1</label><input id="calcOdds1" type="number" min="1.01" step="any" placeholder="e.g. 2.10"></div>
+          <div class="field"><label for="calcOdds2">Odds 2</label><input id="calcOdds2" type="number" min="1.01" step="any" placeholder="e.g. 2.05"></div>
+          <div class="field"><label for="calcOdds3">Odds 3 (optional)</label><input id="calcOdds3" type="number" min="1.01" step="any" placeholder="For 1X2 / 3-way"></div>
+        </div>
+        <div class="tool-result" id="calcResult" aria-live="polite"></div>
+      </div>
+    </details>
+
+    <details class="tool">
+      <summary><span class="tool-icon">🏛</span> Which sites are covered <span class="chev">⌄</span></summary>
+      <div class="tool-body">
+        <p>Every scan checks these 28 sources, plus direct bookmaker pages when needed to verify odds and the Stake link. A bet is shown only when Stake is one side with its direct link, and the other side has a site name and game name.</p>
+        <div class="source-chips" id="sourceChips"></div>
+      </div>
+    </details>
+
+    <details class="tool warn-tool">
+      <summary><span class="tool-icon">⚠</span> Before you bet — check these <span class="chev">⌄</span></summary>
+      <div class="tool-body">
+        <ul class="warn-list">
+          <li>Odds change fast — verify the odds on Stake and the other site before placing any bet.</li>
+          <li>Check you have enough balance on both sites, and that bet limits allow the full amounts.</li>
+          <li>Make sure both sides are the same game, market and outcome rules (for example, draw and overtime rules can differ).</li>
+          <li>Watch for commission, fees and rounding — they can turn a small profit into a small loss.</li>
+          <li>Place the side with the moving odds first, and do not chase odds that have already changed.</li>
+          <li>Never bet money you cannot afford to lose. No arbitrage is guaranteed until both bets are accepted.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
 </main>
 
 <footer>himanshuarb — for review only. Bets auto-refresh every 60 seconds. Verify odds before betting.</footer>
@@ -420,6 +506,110 @@ function refreshBets() {
 }
 setInterval(refreshBets, 60000);
 refreshBets();
+
+// ---- Tools & help ----
+var SOURCES = ["Oddspedia","OddsShopper","Surebet.com","BetBurger","OddsPortal","Oddschecker","OddsFinder","Betwatch","RebelBetting","BreakingBet","Odds Assist","SignalOdds","Dozor","Arbistoteles","OddsFantasy","OddsMonkey","Team Profit","OddsFloor","OddsRift","Locktopus","Linewhale","OddStorm","Pick The Odds","Crazy Ninja Odds","ArbMate","OddsJam","Sharp App","PROPPR"];
+document.getElementById("sourceChips").innerHTML = SOURCES.map(function (s) {
+  return '<span class="source-chip">' + esc(s) + "</span>";
+}).join("");
+
+function splitMath(total, oddsList) {
+  var implied = oddsList.reduce(function (sum, o) { return sum + 1 / o; }, 0);
+  return {
+    stakes: oddsList.map(function (o) { return total * (1 / o) / implied; }),
+    back: total / implied,
+    profit: total / implied - total,
+    pct: (1 / implied - 1) * 100
+  };
+}
+function summaryHtml(total, m) {
+  var result = m.profit >= 0
+    ? '<span class="profit-text">Profit +' + fmt(m.profit) + "</span>"
+    : '<span class="loss-text">Loss ' + fmt(-m.profit) + "</span>";
+  return '<div class="summary"><span>Total <b>' + fmt(total) + '</b></span><span>You get back <b>' +
+    fmt(m.back) + "</b></span><span>" + result + " (" + (m.pct >= 0 ? "+" : "") +
+    m.pct.toFixed(2) + "%)</span></div>";
+}
+function val(id) { return document.getElementById(id).value.trim(); }
+function num(id) { return Number(val(id)); }
+
+function renderOwn() {
+  var box = document.getElementById("ownResult");
+  var game = val("ownGame"), total = num("ownTotal");
+  var sOutcome = val("ownStakeOutcome"), sOdds = num("ownStakeOdds"), sLink = val("ownStakeLink");
+  var site = val("ownSite"), oOutcome = val("ownOtherOutcome"), oOdds = num("ownOtherOdds");
+  var dOdds = val("ownDrawOdds") ? num("ownDrawOdds") : null;
+  if (!game && !sOdds && !oOdds) { box.innerHTML = ""; return; }
+  var problems = [];
+  if (!game) problems.push("game name");
+  if (!(total > 0)) problems.push("total amount");
+  if (!sOutcome) problems.push("Stake outcome");
+  if (!(sOdds > 1)) problems.push("Stake odds above 1.00");
+  if (!/^https:\/\/(www\.)?stake\.com\//i.test(sLink)) problems.push("a direct stake.com bet link");
+  if (!site) problems.push("other site name");
+  if (!oOutcome) problems.push("other outcome");
+  if (!(oOdds > 1)) problems.push("other site odds above 1.00");
+  if (dOdds !== null && !(dOdds > 1)) problems.push("draw odds above 1.00");
+  if (problems.length) {
+    box.innerHTML = '<div class="tool-error">Add: ' + esc(problems.join(", ")) + ".</div>";
+    return;
+  }
+  var legs = [
+    { site: "Stake", outcome: sOutcome, odds: sOdds, url: sLink, stake: true },
+    { site: site, outcome: oOutcome, odds: oOdds, url: "", stake: false }
+  ];
+  if (dOdds) legs.splice(1, 0, { site: site, outcome: "Draw", odds: dOdds, url: "", stake: false });
+  var m = splitMath(total, legs.map(function (l) { return l.odds; }));
+  var verdict = m.pct >= 0
+    ? "Profit arbitrage (" + m.pct.toFixed(2) + "%)"
+    : (m.pct >= -1 ? "Small loss within limit (" + m.pct.toFixed(2) + "%)" : "Below the -1.00% limit (" + m.pct.toFixed(2) + "%) — this bet would not be added");
+  var html = '<div class="sites-line"><b>' + esc(game) + "</b> · " + esc(verdict) + "</div>";
+  legs.forEach(function (leg, i) {
+    html += '<div class="leg"><div class="leg-line"><span class="site">' + esc(leg.site) + ":</span> " +
+      esc(leg.outcome) + ' <span class="amount">' + fmt(m.stakes[i]) + '</span> @ <span class="odds">' +
+      leg.odds.toFixed(2) + "</span>" +
+      (leg.stake ? '<span class="stake-tag">STAKE</span>' : '<span class="hedge-tag">OTHER SITE (HEDGE)</span>') + "</div>";
+    if (leg.stake) {
+      html += '<div class="leg-link"><a href="' + esc(leg.url) + '" target="_blank" rel="noopener noreferrer">' + esc(leg.url) + "</a></div>";
+      html += '<div class="leg-actions"><a class="btn btn-bet" href="' + esc(leg.url) +
+        '" target="_blank" rel="noopener noreferrer">Bet on Stake</a>' +
+        '<button class="btn btn-copy" data-tool-copy="' + esc(leg.url) + '">Copy link</button></div>';
+    } else {
+      html += '<div class="leg-game">Game: ' + esc(game) + "</div>";
+    }
+    html += "</div>";
+  });
+  html += summaryHtml(total, m);
+  box.innerHTML = html;
+  box.querySelectorAll("[data-tool-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () { copyLink(btn, btn.getAttribute("data-tool-copy")); });
+  });
+}
+
+function renderCalc() {
+  var box = document.getElementById("calcResult");
+  var total = num("calcTotal");
+  var odds = [num("calcOdds1"), num("calcOdds2")];
+  if (val("calcOdds3")) odds.push(num("calcOdds3"));
+  if (!val("calcOdds1") && !val("calcOdds2")) { box.innerHTML = ""; return; }
+  if (!(total > 0) || odds.some(function (o) { return !(o > 1); })) {
+    box.innerHTML = '<div class="tool-error">Enter a total amount and odds above 1.00 for each side.</div>';
+    return;
+  }
+  var m = splitMath(total, odds);
+  var html = "";
+  odds.forEach(function (o, i) {
+    html += '<div class="leg"><div class="leg-line">Side ' + (i + 1) +
+      ': <span class="amount">' + fmt(m.stakes[i]) + '</span> @ <span class="odds">' + o.toFixed(2) + "</span></div></div>";
+  });
+  html += summaryHtml(total, m);
+  box.innerHTML = html;
+}
+
+["ownGame","ownTotal","ownStakeOutcome","ownStakeOdds","ownStakeLink","ownSite","ownOtherOutcome","ownOtherOdds","ownDrawOdds"]
+  .forEach(function (id) { document.getElementById(id).addEventListener("input", renderOwn); });
+["calcTotal","calcOdds1","calcOdds2","calcOdds3"]
+  .forEach(function (id) { document.getElementById(id).addEventListener("input", renderCalc); });
 </script>
 </body>
 </html>
