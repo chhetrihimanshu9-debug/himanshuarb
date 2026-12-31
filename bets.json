@@ -172,6 +172,40 @@
     },
     {
       "sport": "football",
+      "event": "Sohar vs Saham",
+      "league": "Omani League",
+      "market": "1X2",
+      "starts": "2026-12-31T15:20:00.000Z",
+      "sourceName": "OddsPapi",
+      "sourceUrl": "https://oddspapi.io",
+      "oddsChecked": "2026-12-31T18:47:00+05:30",
+      "note": "Minimum locked loss -0.57%. Betfair Exchange commission is not included in the odds. Hedge sites: Betfair Exchange (Sohar) and Bet3000 (Saham); game: Sohar vs Saham. Odds checked 31 Dec 2026 18:47 IST; direct Stake match link verified.",
+      "arbPct": -0.5671147118394226,
+      "stakePresent": true,
+      "stakeCombo": true,
+      "legs": [
+        {
+          "site": "Stake",
+          "outcome": "Draw",
+          "odds": 3.1,
+          "url": "https://stake.com/sports/e/e/e-e/1798730400000-sohar-saham"
+        },
+        {
+          "site": "Betfair Exchange",
+          "outcome": "Sohar",
+          "odds": 3.35,
+          "url": null
+        },
+        {
+          "site": "Bet3000",
+          "outcome": "Saham",
+          "odds": 2.6,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "football",
       "event": "Auckland FC vs Adelaide United FC",
       "league": "A-League",
       "market": "Full Time Result",
@@ -205,6 +239,6 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-31T18:51:00+05:30",
-  "sourceNote": "OddsPapi multi-sport scan (football, basketball, tennis, ice hockey, esports, handball, volleyball, table tennis, rugby, cricket). Stake one side, hedge any casino/bookmaker. Verify odds before betting."
+  "updatedAt": "2026-12-31T18:55:07.571364+05:30",
+  "sourceNote": "Synced from himanshuarb scanner + APIs."
 }
