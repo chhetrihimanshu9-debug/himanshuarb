@@ -38,9 +38,11 @@
   .sport-pill.active .count { background: rgba(255,255,255,.25); }
   main.main-top { padding-bottom: 0; }
   main.main-rest { padding-top: 0; }
-  .filters-full { width: 100%; max-width: none; margin: 0; padding: 0 16px 0 12px; text-align: left; }
-  .filter-bar { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; width: 100%; min-height: 58px; padding: 0 0 10px; margin: 0; align-items: center; text-align: left; }
-  .filter-label { color: #94a3b8; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; text-align: center; padding: 0; margin: 0; justify-self: center; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+  .filters-full { width: 100%; }
+  .filter-bar { position: relative; display: block; max-width: 880px; min-height: 58px; padding: 0 12px 10px; margin: 0 auto; text-align: left; }
+  .filter-label { position: absolute; left: calc(50% - 50vw + 12px); top: 50%; translate: 0 -55%; color: #94a3b8; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; text-align: center; padding: 0; margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+  .filter-bar .filter-pills { padding-top: 12px; }
+  @media (max-width: 940px) { .filter-bar { padding-left: 42px; } .filter-label { left: 12px; } }
   .filter-pills { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
   .filter-pill { flex: 0 0 auto; background: #0e1729; color: #cbd5e1; border: 1px solid rgba(148,163,184,.3); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
   .filter-pill:hover { border-color: #22d3ee; color: #ffffff; }
