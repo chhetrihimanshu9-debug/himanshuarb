@@ -1,6 +1,43 @@
 {
  "bets": [
   {
+   "sport": "football",
+   "event": "Sydney FC vs Brisbane Roar",
+   "league": "Australia A-League",
+   "market": "1X2",
+   "starts": "2027-01-02T08:40:00.000Z",
+   "sourceName": "Oddspedia Sure Bets",
+   "sourceUrl": "https://oddspedia.com/surebets",
+   "oddsChecked": "2027-01-01T00:27:00+05:30",
+   "note": "Stake odds as listed on Oddspedia; verify on Stake before betting.",
+   "arbPct": 6.4834,
+   "stakePresent": true,
+   "stakeCombo": true,
+   "legs": [
+    {
+     "site": "Stake",
+     "outcome": "Sydney FC",
+     "odds": 2.14,
+     "url": "https://stake.jp/sports/soccer/australia/a-league/1798879200000-sydney-fc-brisbane-roar",
+     "amount": 4975.86
+    },
+    {
+     "site": "1xBet",
+     "outcome": "Draw",
+     "odds": 3.96,
+     "url": "https://1xbet.com/",
+     "amount": 2688.98
+    },
+    {
+     "site": "1xBet",
+     "outcome": "Brisbane Roar",
+     "odds": 4.56,
+     "url": "https://1xbet.com/",
+     "amount": 2335.16
+    }
+   ]
+  },
+  {
    "sport": "ice hockey",
    "event": "Finland U20 vs Slovakia U20",
    "league": "U20 World Championship",
@@ -245,6 +282,36 @@
    ]
   },
   {
+   "sport": "football",
+   "event": "Sydney FC vs Brisbane Roar",
+   "league": "Australia A-League",
+   "market": "Over/Under 2.5",
+   "starts": "2027-01-02T08:40:00.000Z",
+   "sourceName": "Oddspedia Sure Bets",
+   "sourceUrl": "https://oddspedia.com/surebets",
+   "oddsChecked": "2027-01-01T00:27:00+05:30",
+   "note": "Stake odds as listed on Oddspedia; verify on Stake before betting.",
+   "arbPct": 0.3111,
+   "stakePresent": true,
+   "stakeCombo": true,
+   "legs": [
+    {
+     "site": "Stake",
+     "outcome": "Under 2.5",
+     "odds": 2.22,
+     "url": "https://stake.jp/sports/soccer/australia/a-league/1798879200000-sydney-fc-brisbane-roar",
+     "amount": 4518.52
+    },
+    {
+     "site": "1xBet",
+     "outcome": "Over 2.5",
+     "odds": 1.83,
+     "url": "https://1xbet.com/",
+     "amount": 5481.48
+    }
+   ]
+  },
+  {
    "sport": "basketball",
    "event": "Oklahoma City Thunder vs Miami Heat",
    "league": "NBA",
@@ -309,6 +376,6 @@
    ]
   }
  ],
- "updatedAt": "2026-12-31T18:30:15.739835Z",
+ "updatedAt": "2026-12-31T18:58:23.298408Z",
  "sourceNote": "Synced from himanshuarb scanner + APIs."
 }
