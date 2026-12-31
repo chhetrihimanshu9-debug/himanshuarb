@@ -762,7 +762,7 @@
     },
     {
       "sport": "football",
-      "event": "Celta Vigo vs Deportivo La Coru\u00f1a",
+      "event": "Celta Vigo vs Deportivo La Coruña",
       "league": "La Liga - Spain",
       "market": "1X2",
       "starts": "2027-01-03T20:00:00Z",
@@ -786,7 +786,7 @@
         },
         {
           "site": "Unibet (NL)",
-          "outcome": "Deportivo La Coru\u00f1a",
+          "outcome": "Deportivo La Coruña",
           "odds": 4.5,
           "url": null
         }
@@ -986,7 +986,7 @@
     },
     {
       "sport": "football",
-      "event": "M\u00e1laga vs Elche CF",
+      "event": "Málaga vs Elche CF",
       "league": "La Liga - Spain",
       "market": "1X2",
       "starts": "2027-01-03T17:30:00Z",
@@ -998,7 +998,7 @@
       "legs": [
         {
           "site": "Matchbook",
-          "outcome": "M\u00e1laga",
+          "outcome": "Málaga",
           "odds": 2.68,
           "url": null
         },
@@ -1082,7 +1082,7 @@
     },
     {
       "sport": "football",
-      "event": "Alav\u00e9s vs Real Sociedad",
+      "event": "Alavés vs Real Sociedad",
       "league": "La Liga - Spain",
       "market": "1X2",
       "starts": "2027-01-10T13:00:00Z",
@@ -1094,7 +1094,7 @@
       "legs": [
         {
           "site": "1xBet",
-          "outcome": "Alav\u00e9s",
+          "outcome": "Alavés",
           "odds": 2.47,
           "url": null
         },
@@ -1178,7 +1178,7 @@
     },
     {
       "sport": "football",
-      "event": "Atl\u00e9tico Madrid vs Real Racing Club de Santander",
+      "event": "Atlético Madrid vs Real Racing Club de Santander",
       "league": "La Liga - Spain",
       "market": "1X2",
       "starts": "2027-01-09T13:00:00Z",
@@ -1190,7 +1190,7 @@
       "legs": [
         {
           "site": "1xBet",
-          "outcome": "Atl\u00e9tico Madrid",
+          "outcome": "Atlético Madrid",
           "odds": 1.24,
           "url": null
         },
@@ -1558,7 +1558,7 @@
     },
     {
       "sport": "football",
-      "event": "Rayo Vallecano vs Atl\u00e9tico Madrid",
+      "event": "Rayo Vallecano vs Atlético Madrid",
       "league": "La Liga - Spain",
       "market": "1X2",
       "starts": "2027-01-02T13:00:00Z",
@@ -1582,7 +1582,7 @@
         },
         {
           "site": "1xBet",
-          "outcome": "Atl\u00e9tico Madrid",
+          "outcome": "Atlético Madrid",
           "odds": 1.75,
           "url": null
         }
@@ -1846,7 +1846,7 @@
     },
     {
       "sport": "football",
-      "event": "Deportivo La Coru\u00f1a vs Rayo Vallecano",
+      "event": "Deportivo La Coruña vs Rayo Vallecano",
       "league": "La Liga - Spain",
       "market": "1X2",
       "starts": "2027-01-09T15:15:00Z",
@@ -1858,7 +1858,7 @@
       "legs": [
         {
           "site": "1xBet",
-          "outcome": "Deportivo La Coru\u00f1a",
+          "outcome": "Deportivo La Coruña",
           "odds": 2.49,
           "url": null
         },
@@ -2070,7 +2070,7 @@
     },
     {
       "sport": "football",
-      "event": "Real Betis vs Alav\u00e9s",
+      "event": "Real Betis vs Alavés",
       "league": "La Liga - Spain",
       "market": "1X2",
       "starts": "2027-01-04T20:00:00Z",
@@ -2094,7 +2094,7 @@
         },
         {
           "site": "Betfair",
-          "outcome": "Alav\u00e9s",
+          "outcome": "Alavés",
           "odds": 5.0,
           "url": null
         }
@@ -2586,7 +2586,7 @@
     },
     {
       "sport": "football",
-      "event": "Valencia vs M\u00e1laga",
+      "event": "Valencia vs Málaga",
       "league": "La Liga - Spain",
       "market": "1X2",
       "starts": "2027-01-10T15:15:00Z",
@@ -2610,7 +2610,7 @@
         },
         {
           "site": "1xBet",
-          "outcome": "M\u00e1laga",
+          "outcome": "Málaga",
           "odds": 5.64,
           "url": null
         }
@@ -3239,6 +3239,6 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-31T18:20:53+05:30",
-  "sourceNote": "Stake combinations first (profit / break-even / minimum loss), then best arbitrage. 103 bets from OddsPapi + The Odds API. Verify odds before betting."
+  "updatedAt": "2026-12-31T18:22:46.294664+05:30",
+  "sourceNote": "Synced from himanshuarb scanner + APIs."
 }
