@@ -163,7 +163,7 @@
 <header>
   <div>
     <div class="logo">himanshu<span>arb</span></div>
-    <div class="tagline">Sports arbitrage scanner — all bets shown, no conditions</div>
+    <div class="tagline">Sports arbitrage scanner — Stake on one side, hedge on another site</div>
   </div>
   <div class="snapshot-badge" id="refreshBadge"><span class="refresh-dot"></span>Auto-refresh on · updates every 15s</div>
 </header>
@@ -175,7 +175,7 @@
   </aside>
   <div class="content">
 <main class="main-top">
-  <div class="warning">⚠️ Odds change fast. Always verify the odds on each site before placing any bet. Amounts below are calculated from the odds shown.</div>
+  <div class="warning">⚠️ Odds change fast. Only bets with Stake on one side, a hedge on another site, and -1.00% or better (profit, break-even or maximum 1% small loss) are shown. Always verify the odds on Stake and the other site before placing any bet. Amounts below are calculated from the odds shown.</div>
 
   <div class="controls">
     <label for="customAmount">Total bet amount (₹)</label>
@@ -201,7 +201,7 @@
     <details class="tool">
       <summary><span class="tool-icon">＋</span> Check your own odds <span class="chev">⌄</span></summary>
       <div class="tool-body">
-        <p>Enter odds for each side to preview amounts and profit or loss. Links are optional. This preview stays in your browser and is not saved.</p>
+        <p>Enter Stake odds for one side and another site's odds for the hedge side. Only -1.00% or better counts as qualifying. This preview stays in your browser and is not saved.</p>
         <div class="field-grid">
           <div class="field full"><label for="ownGame">Game name</label><input id="ownGame" type="text" placeholder="e.g. India vs Australia"></div>
           <div class="field"><label for="ownTotal">Total amount (₹)</label><input id="ownTotal" type="number" min="1" step="any" value="10000"></div>
@@ -234,7 +234,7 @@
     <details class="tool">
       <summary><span class="tool-icon">🏛</span> Which sites are covered <span class="chev">⌄</span></summary>
       <div class="tool-body">
-        <p>Every scan checks these 28 sources, plus direct bookmaker pages when needed to verify odds. All bets found are shown — no Stake, link or arbitrage-percentage condition.</p>
+        <p>Every scan checks these 28 sources, plus direct bookmaker pages when needed to verify odds. Only qualifying bets are shown: Stake on one side, hedge on another site, and arbitrage -1.00% or better (profit, break-even or maximum 1% small loss).</p>
         <div class="source-chips" id="sourceChips"></div>
       </div>
     </details>
@@ -276,7 +276,7 @@ var BETS = [];
 var PRESETS = [1000, 5000, 10000, 25000];
 var totalAmount = 10000;
 var activeSport = "all";
-var activeDate = "all-bets";
+var activeDate = "all-upcoming";
 var activeResult = "all";
 
 function fmt(n) {
@@ -381,7 +381,7 @@ function renderFilters() {
     { key: "all", label: "All results" },
     { key: "profit", label: "🟢 Profit" },
     { key: "even", label: "⚪ Break-even" },
-    { key: "loss", label: "🟠 Loss" }
+    { key: "loss", label: "🟠 Small loss" }
   ];
   var savedDate = activeDate, savedResult = activeResult;
   var dateHtml = '<span class="filter-label">Date</span><div class="filter-pills">';
@@ -606,8 +606,8 @@ var lastUpdatedText = "";
 function normalizeBets(data) {
   var list = Array.isArray(data) ? data : (data && data.bets);
   if (!Array.isArray(list)) return null;
-  // No conditions: every bet in bets.json is shown, whatever the sites,
-  // links or arbitrage percentage. Missing fields get safe defaults.
+  // Conditions restored: only bets with Stake on one side, a hedge on
+  // another site, and arbitrage -1.00% or better are shown.
   var clean = list.filter(function (bet) { return bet && typeof bet === "object"; })
   .map(function (bet) {
     var sport = String(bet.sport || "other").trim().toLowerCase().replace(/\s+/g, "-") || "other";
@@ -636,6 +636,20 @@ function normalizeBets(data) {
         };
       })
     };
+  }).filter(function (bet) {
+    if (!bet.legs || bet.legs.length < 2) return false;
+    var hasStake = bet.legs.some(function (l) { return /^stake(\.com)?$/i.test(String(l.site || "").trim()); });
+    var hasHedge = bet.legs.some(function (l) { return !/^stake(\.com)?$/i.test(String(l.site || "").trim()); });
+    if (!hasStake || !hasHedge) return false;
+    if (bet.legs.some(function (l) { return !(l.odds > 1); })) return false;
+    return betMath(bet, 10000).pct >= -1.0 - 1e-9;
+  });
+  clean.forEach(function (bet) {
+    bet.legs.sort(function (a, b) {
+      var sa = /^stake(\.com)?$/i.test(String(a.site || "").trim()) ? 0 : 1;
+      var sb = /^stake(\.com)?$/i.test(String(b.site || "").trim()) ? 0 : 1;
+      return sa - sb;
+    });
   });
   return { bets: clean, note: (data && data.sourceNote) || "", updatedAt: (data && data.updatedAt) || "" };
 }
@@ -743,9 +757,11 @@ function renderOwn() {
   ];
   if (dOdds) legs.splice(1, 0, { site: site, outcome: "Draw", odds: dOdds, url: "", stake: false });
   var m = splitMath(total, legs.map(function (l) { return l.odds; }));
-  var verdict = m.pct >= 0
-    ? "Profit arbitrage (" + m.pct.toFixed(2) + "%)"
-    : "Loss (" + m.pct.toFixed(2) + "%)";
+  var verdict = m.pct > 0
+    ? "Profit arbitrage (" + m.pct.toFixed(2) + "%) — qualifies"
+    : (m.pct >= -1.0
+      ? (Math.abs(m.pct) < 0.005 ? "Break-even" : "Small loss") + " (" + m.pct.toFixed(2) + "%) — qualifies (-1.00% or better)"
+      : "Loss (" + m.pct.toFixed(2) + "%) — does not qualify (below -1.00%)");
   var html = '<div class="sites-line"><b>' + esc(game) + "</b> · " + esc(verdict) + "</div>";
   legs.forEach(function (leg, i) {
     html += '<div class="leg"><div class="leg-line"><span class="site">' + esc(leg.site) + ":</span> " +
