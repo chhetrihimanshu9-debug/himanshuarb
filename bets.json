@@ -577,6 +577,87 @@
       ]
     },
     {
+      "sport": "basketball",
+      "event": "Louisiana Tech vs Coastal Carolina",
+      "league": "",
+      "market": "Moneyline - Full Match",
+      "starts": null,
+      "sourceName": "Odds Assist",
+      "sourceUrl": "https://pro.oddsassist.com/advantages/arbitrage",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": 2.1151,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Kalshi",
+          "outcome": "Coastal Carolina ML",
+          "odds": 2.13,
+          "url": null
+        },
+        {
+          "site": "Polymarket International",
+          "outcome": "Louisiana Tech ML",
+          "odds": 1.9615384615,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "american football",
+      "event": "Baltimore Ravens vs Cincinnati Bengals",
+      "league": "",
+      "market": "Player Reception Total - Full Match",
+      "starts": null,
+      "sourceName": "Odds Assist",
+      "sourceUrl": "https://pro.oddsassist.com/advantages/arbitrage",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": 2.0722,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Polymarket International",
+          "outcome": "Justice Hill Over 2.5",
+          "odds": 1.8547008547,
+          "url": null
+        },
+        {
+          "site": "Kalshi",
+          "outcome": "Justice Hill Under 2.5",
+          "odds": 2.27,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "basketball",
+      "event": "Orlando Magic vs Indiana Pacers",
+      "league": "",
+      "market": "Player Assist Total - Full Match",
+      "starts": null,
+      "sourceName": "Odds Assist",
+      "sourceUrl": "https://pro.oddsassist.com/advantages/arbitrage",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": 1.973,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Polymarket International",
+          "outcome": "Kevin Porter Jr. Over 3.5",
+          "odds": 2.44,
+          "url": null
+        },
+        {
+          "site": "Kalshi",
+          "outcome": "Kevin Porter Jr. Under 3.5",
+          "odds": 1.7518796992,
+          "url": null
+        }
+      ]
+    },
+    {
       "sport": "football",
       "event": "Real Racing Club de Santander vs Athletic Bilbao",
       "league": "La Liga - Spain",
@@ -632,6 +713,159 @@
           "site": "polymarket.us",
           "outcome": "Schotanus, Maas",
           "odds": 3.03,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "ice hockey",
+      "event": "New York Rangers vs Dallas Stars",
+      "league": "NHL",
+      "market": "Total 5.5",
+      "starts": "2027-01-01T02:00:00.000Z",
+      "sourceName": "Betwatch",
+      "sourceUrl": "https://betwatch.io/odds/nhl/new-york-rangers-vs-dallas-stars-2026-12-31",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": 1.2909,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "1xBet",
+          "outcome": "Over 5.5",
+          "odds": 1.8771929825,
+          "url": null
+        },
+        {
+          "site": "Novig",
+          "outcome": "Under 5.5",
+          "odds": 2.2,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "ice hockey",
+      "event": "Ottawa Senators – Pittsburgh Penguins",
+      "league": "NHL",
+      "market": "Score-draw / nobody-last-goal / no-overtime partition",
+      "starts": null,
+      "sourceName": "Surebet.com",
+      "sourceUrl": "https://en.surebet.com",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": 0.9982,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "MarathonBet (DK)",
+          "outcome": "Score draw",
+          "odds": 5.05,
+          "url": null
+        },
+        {
+          "site": "Cloudbet",
+          "outcome": "Nobody to score last goal",
+          "odds": 213,
+          "url": null
+        },
+        {
+          "site": "Eurotierce (BE)",
+          "outcome": "No overtime",
+          "odds": 1.27,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "ice hockey",
+      "event": "Finland U20 – Slovakia U20",
+      "league": "World Junior Championship",
+      "market": "1X2",
+      "starts": null,
+      "sourceName": "Surebet.com",
+      "sourceUrl": "https://en.surebet.com",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": 0.9963,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Draftkings",
+          "outcome": "Finland U20 to win",
+          "odds": 1.48,
+          "url": null
+        },
+        {
+          "site": "Cloudbet",
+          "outcome": "Draw",
+          "odds": 5.8,
+          "url": null
+        },
+        {
+          "site": "Betadonis",
+          "outcome": "Slovakia U20 to win",
+          "odds": 7.04,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "football",
+      "event": "APOEL Nikosia – Anorthosis Famagusta",
+      "league": "Cypriot First Division",
+      "market": "Win to nil / BTTS / 0:0 partition",
+      "starts": null,
+      "sourceName": "Surebet.com",
+      "sourceUrl": "https://en.surebet.com",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": 0.9913,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Meridian (BE)",
+          "outcome": "Any team to win to nil",
+          "odds": 2.18,
+          "url": null
+        },
+        {
+          "site": "Bet365",
+          "outcome": "Both to score",
+          "odds": 2.2,
+          "url": null
+        },
+        {
+          "site": "Cloudbet",
+          "outcome": "0:0",
+          "odds": 13,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "basketball",
+      "event": "Jacksonville State – Middle Tenn St",
+      "league": "USA NCAAM",
+      "market": "Total 65.5 1st half",
+      "starts": null,
+      "sourceName": "Surebet.com",
+      "sourceUrl": "https://en.surebet.com",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": 0.9901,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Cloudbet",
+          "outcome": "Over 65.5 1st half",
+          "odds": 2.04,
+          "url": null
+        },
+        {
+          "site": "Stoiximan (GR)",
+          "outcome": "Under 65.5 1st half",
+          "odds": 2,
           "url": null
         }
       ]
@@ -953,6 +1187,33 @@
       ]
     },
     {
+      "sport": "american football",
+      "event": "Los Angeles Rams vs Tampa Bay Buccaneers",
+      "league": "NFL",
+      "market": "Moneyline",
+      "starts": "2027-01-03T18:00:00.000Z",
+      "sourceName": "Betwatch",
+      "sourceUrl": "https://betwatch.io/odds/football",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": 0.4984,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Matchbook",
+          "outcome": "Los Angeles Rams",
+          "odds": 1.5494505495,
+          "url": null
+        },
+        {
+          "site": "Polymarket",
+          "outcome": "Tampa Bay Buccaneers",
+          "odds": 2.86,
+          "url": null
+        }
+      ]
+    },
+    {
       "sport": "football",
       "event": "Liverpool vs Coventry City",
       "league": "EPL",
@@ -1012,6 +1273,33 @@
           "site": "Unibet (SE)",
           "outcome": "Elche CF",
           "odds": 2.85,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "ice hockey",
+      "event": "New York Rangers vs Dallas Stars",
+      "league": "NHL",
+      "market": "Moneyline",
+      "starts": "2027-01-01T02:00:00.000Z",
+      "sourceName": "Betwatch",
+      "sourceUrl": "https://betwatch.io/odds/nhl/new-york-rangers-vs-dallas-stars-2026-12-31",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": 0.3316,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Novig",
+          "outcome": "New York Rangers",
+          "odds": 2.47,
+          "url": null
+        },
+        {
+          "site": "BetUS",
+          "outcome": "Dallas Stars",
+          "odds": 1.6896551724,
           "url": null
         }
       ]
@@ -1140,6 +1428,66 @@
           "site": "Matchbook",
           "outcome": "Everton",
           "odds": 5.0,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "american football",
+      "event": "Baltimore Ravens vs Cincinnati Bengals",
+      "league": "NFL",
+      "market": "Moneyline",
+      "starts": "2027-01-01T01:15:00.000Z",
+      "sourceName": "Betwatch",
+      "sourceUrl": "https://betwatch.io/odds/football",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": 0.1271,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "FanDuel",
+          "outcome": "Baltimore Ravens",
+          "odds": 6.3,
+          "url": null
+        },
+        {
+          "site": "Kalshi",
+          "outcome": "Cincinnati Bengals",
+          "odds": 1.1904761905,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "football",
+      "event": "Rayo Vallecano vs Atletico Madrid",
+      "league": "La Liga",
+      "market": "1X2",
+      "starts": "2027-01-02T13:00:00.000Z",
+      "sourceName": "MatchVerge",
+      "sourceUrl": "https://matchverge.com/predictions/football/la-liga/rayo-vallecano-vs-atletico-madrid-2027-01-02/",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": 0.0855,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Betfair Exchange",
+          "outcome": "Rayo Vallecano",
+          "odds": 5.1,
+          "url": null
+        },
+        {
+          "site": "Coolbet",
+          "outcome": "Draw",
+          "odds": 4.2,
+          "url": null
+        },
+        {
+          "site": "Unibet",
+          "outcome": "Atletico Madrid",
+          "odds": 1.77,
           "url": null
         }
       ]
@@ -1557,6 +1905,33 @@
       ]
     },
     {
+      "sport": "ice hockey",
+      "event": "St. Louis Blues vs Vegas Golden Knights",
+      "league": "NHL",
+      "market": "Moneyline",
+      "starts": "2026-12-31T20:00:00.000Z",
+      "sourceName": "Betwatch",
+      "sourceUrl": "https://betwatch.io/odds/nhl/st-louis-blues-vs-vegas-golden-knights-2026-12-31",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": -0.163,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Novig",
+          "outcome": "St. Louis Blues",
+          "odds": 2.47,
+          "url": null
+        },
+        {
+          "site": "Pinnacle",
+          "outcome": "Vegas Golden Knights",
+          "odds": 1.6756756757,
+          "url": null
+        }
+      ]
+    },
+    {
       "sport": "football",
       "event": "Rayo Vallecano vs Atlético Madrid",
       "league": "La Liga - Spain",
@@ -1680,6 +2055,39 @@
           "site": "1xBet",
           "outcome": "Barcelona",
           "odds": 1.27,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "football",
+      "event": "Nottm Forest vs Fulham",
+      "league": "England Premier League",
+      "market": "1X2",
+      "starts": "2027-01-02T15:00:00.000Z",
+      "sourceName": "OddsRun",
+      "sourceUrl": "http://oddsrun.com/match/football/gb/94/12070992/england-premier-league/nottm-forest-vs-fulham/",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": -0.3129,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Interwetten",
+          "outcome": "Nottm Forest",
+          "odds": 1.95,
+          "url": null
+        },
+        {
+          "site": "1xbet",
+          "outcome": "Draw",
+          "odds": 3.73,
+          "url": null
+        },
+        {
+          "site": "Betfair",
+          "outcome": "Fulham",
+          "odds": 4.5,
           "url": null
         }
       ]
@@ -1840,6 +2248,120 @@
           "site": "1xBet",
           "outcome": "AS Roma",
           "odds": 1.57,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "ice hockey",
+      "event": "Colorado Avalanche vs Utah Mammoth",
+      "league": "NHL",
+      "market": "Total 6.5",
+      "starts": "2026-12-31T23:00:00.000Z",
+      "sourceName": "Betwatch",
+      "sourceUrl": "https://betwatch.io/odds/nhl/colorado-avalanche-vs-utah-mammoth-2026-12-31",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": -0.4348,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Kalshi",
+          "outcome": "Over 6.5",
+          "odds": 2.13,
+          "url": null
+        },
+        {
+          "site": "Novig",
+          "outcome": "Under 6.5",
+          "odds": 1.8695652174,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "american football",
+      "event": "Los Angeles Rams vs Tampa Bay Buccaneers",
+      "league": "NFL",
+      "market": "Total 40.5",
+      "starts": "2027-01-03T18:00:00.000Z",
+      "sourceName": "Betwatch",
+      "sourceUrl": "https://betwatch.io/odds/football",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": -0.4737,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Novig",
+          "outcome": "Over 40.5",
+          "odds": 2.04,
+          "url": null
+        },
+        {
+          "site": "Novig",
+          "outcome": "Under 40.5",
+          "odds": 1.9433962264,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "football",
+      "event": "Burnley vs Sheffield Utd",
+      "league": "Championship",
+      "market": "1X2",
+      "starts": "2027-01-01T17:30:00.000Z",
+      "sourceName": "MatchVerge",
+      "sourceUrl": "https://matchverge.com/predictions/football/championship/burnley-vs-sheffield-utd-2027-01-01/",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": -0.4865,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Matchbook Exchange",
+          "outcome": "Burnley",
+          "odds": 3.3,
+          "url": null
+        },
+        {
+          "site": "Betfair Exchange",
+          "outcome": "Draw",
+          "odds": 3.55,
+          "url": null
+        },
+        {
+          "site": "Matchbook Exchange",
+          "outcome": "Sheffield Utd",
+          "odds": 2.38,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "ice hockey",
+      "event": "Colorado Avalanche vs Utah Mammoth",
+      "league": "NHL",
+      "market": "Spread",
+      "starts": "2026-12-31T23:00:00.000Z",
+      "sourceName": "Betwatch",
+      "sourceUrl": "https://betwatch.io/odds/nhl/colorado-avalanche-vs-utah-mammoth-2026-12-31",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": -0.503,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Kalshi",
+          "outcome": "Colorado Avalanche -1.5",
+          "odds": 3.12,
+          "url": null
+        },
+        {
+          "site": "Novig",
+          "outcome": "Utah Mammoth +1.5",
+          "odds": 1.4608294931,
           "url": null
         }
       ]
@@ -2250,6 +2772,39 @@
           "site": "Betfair",
           "outcome": "Torino",
           "odds": 7.2,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "football",
+      "event": "Leeds vs Everton",
+      "league": "England Premier League",
+      "market": "1X2",
+      "starts": "2027-01-01T20:00:00.000Z",
+      "sourceName": "OddsRun",
+      "sourceUrl": "http://oddsrun.com/match/football/gb/94/12070994/england-premier-league/leeds-vs-everton/",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": -0.914,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Dafabet",
+          "outcome": "Leeds",
+          "odds": 1.86,
+          "url": null
+        },
+        {
+          "site": "1xbet",
+          "outcome": "Draw",
+          "odds": 3.78,
+          "url": null
+        },
+        {
+          "site": "1xbet",
+          "outcome": "Everton",
+          "odds": 4.83,
           "url": null
         }
       ]
@@ -2809,6 +3364,39 @@
       ]
     },
     {
+      "sport": "basketball",
+      "event": "CLE Cavaliers – LA Clippers",
+      "league": "USA NBA",
+      "market": "1st half result partition",
+      "starts": null,
+      "sourceName": "Surebet.com",
+      "sourceUrl": "https://en.surebet.com",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": -1.8888,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Cloudbet",
+          "outcome": "CLE Cavaliers DNB 1st half",
+          "odds": 1.32,
+          "url": null
+        },
+        {
+          "site": "Betinia",
+          "outcome": "Draw 1st half",
+          "odds": 26,
+          "url": null
+        },
+        {
+          "site": "Winline (RU)",
+          "outcome": "LA Clippers 1st half",
+          "odds": 4.48,
+          "url": null
+        }
+      ]
+    },
+    {
       "sport": "football",
       "event": "Bnot Netanya FC vs Maccabi Holon FC",
       "league": "Liga Al, Women",
@@ -2926,6 +3514,33 @@
           "site": "1xbet",
           "outcome": "Maccabi Ironi Ashdod FC",
           "odds": 6.1,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "tennis",
+      "event": "Alexander Shevchenko vs Dino Prizmic",
+      "league": "",
+      "market": "Match Winner",
+      "starts": null,
+      "sourceName": "Tennis Predictions Today",
+      "sourceUrl": "https://tennispredictionstoday.org/prediction/Alexander%20Shevchenko/Dino%20Prizmic/",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": -2.7182,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Unibet UK",
+          "outcome": "Alexander Shevchenko",
+          "odds": 2.35,
+          "url": null
+        },
+        {
+          "site": "Pinnacle",
+          "outcome": "Dino Prizmic",
+          "odds": 1.66,
           "url": null
         }
       ]
@@ -3237,8 +3852,89 @@
           "url": null
         }
       ]
+    },
+    {
+      "sport": "ice hockey",
+      "event": "Carolina Hurricanes vs Detroit Red Wings",
+      "league": "NHL",
+      "market": "Moneyline",
+      "starts": "2026-12-31T19:00:00.000Z",
+      "sourceName": "Betwatch",
+      "sourceUrl": "https://betwatch.io/odds/nhl",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": 0.0,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Polymarket",
+          "outcome": "Carolina Hurricanes",
+          "odds": 1.3891050584,
+          "url": null
+        },
+        {
+          "site": "Polymarket US",
+          "outcome": "Detroit Red Wings",
+          "odds": 3.57,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "ice hockey",
+      "event": "Colorado Avalanche vs Utah Mammoth",
+      "league": "NHL",
+      "market": "Moneyline",
+      "starts": "2026-12-31T23:00:00.000Z",
+      "sourceName": "Betwatch",
+      "sourceUrl": "https://betwatch.io/odds/nhl/colorado-avalanche-vs-utah-mammoth-2026-12-31",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": 0.0,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Novig",
+          "outcome": "Colorado Avalanche",
+          "odds": 1.8333333333,
+          "url": null
+        },
+        {
+          "site": "Matchbook",
+          "outcome": "Utah Mammoth",
+          "odds": 2.2,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sport": "ice hockey",
+      "event": "St. Louis Blues vs Vegas Golden Knights",
+      "league": "NHL",
+      "market": "Total 6.5",
+      "starts": "2026-12-31T20:00:00.000Z",
+      "sourceName": "Betwatch",
+      "sourceUrl": "https://betwatch.io/odds/nhl/st-louis-blues-vs-vegas-golden-knights-2026-12-31",
+      "oddsChecked": "2026-12-31T18:26:37+05:30",
+      "note": "Verify odds before betting.",
+      "arbPct": 0.0,
+      "stakePresent": false,
+      "legs": [
+        {
+          "site": "Novig",
+          "outcome": "Over 6.5",
+          "odds": 2.04,
+          "url": null
+        },
+        {
+          "site": "Kalshi",
+          "outcome": "Under 6.5",
+          "odds": 1.9615384615,
+          "url": null
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-12-31T18:22:46.294664+05:30",
+  "updatedAt": "2026-12-31T18:31:30.345786+05:30",
   "sourceNote": "Synced from himanshuarb scanner + APIs."
 }
