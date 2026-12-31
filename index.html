@@ -601,7 +601,7 @@ function renderAll() {
 }
 renderAll();
 
-// ---- Auto-refresh: bets.json (same origin, cache-busted) every 15s ----
+// ---- Auto-refresh: Netlify direct-fetch endpoint every 60s, bets.json fallback ----
 var lastUpdatedText = "";
 function normalizeBets(data) {
   var list = Array.isArray(data) ? data : (data && data.bets);
@@ -666,17 +666,28 @@ function fetchJson(url) {
     return res.json();
   });
 }
-function refreshBets() {
-  fetchJson("bets.json?t=" + Date.now())
+var NETLIFY_BETS_URL = "https://himanshuarb.netlify.app/.netlify/functions/bets";
+function refreshFromBetsJson() {
+  return fetchJson("bets.json?t=" + Date.now())
     .then(function (data) {
-      if (!applyBets(normalizeBets(data), "live check")) throw new Error("empty");
-    })
-    .catch(function () {
-      var note = document.getElementById("sourceNote");
-      if (note) note.textContent = "Could not fetch fresh bets. Auto-refresh will retry in 15 seconds.";
+      if (!applyBets(normalizeBets(data), "synced fallback")) throw new Error("empty");
     });
 }
-setInterval(refreshBets, 15000);
+function refreshBets() {
+  fetchJson(NETLIFY_BETS_URL + "?t=" + Date.now())
+    .then(function (data) {
+      var result = normalizeBets(data);
+      if (!result || !result.bets.length) throw new Error("no direct bets");
+      applyBets(result, "direct live fetch");
+    })
+    .catch(function () {
+      refreshFromBetsJson().catch(function () {
+        var note = document.getElementById("sourceNote");
+        if (note) note.textContent = "Could not fetch fresh bets. Auto-refresh will retry in 15 seconds.";
+      });
+    });
+}
+setInterval(refreshBets, 60000);
 refreshBets();
 
 // ---- Tools & help ----
