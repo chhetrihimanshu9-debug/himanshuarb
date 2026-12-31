@@ -36,6 +36,12 @@
   .sport-pill.active { background: linear-gradient(90deg, #0891b2, #14b8a6); border-color: #22d3ee; color: #ffffff; box-shadow: 0 6px 18px rgba(8,145,178,.35); }
   .sport-pill .count { background: rgba(255,255,255,.14); border-radius: 999px; padding: 0 7px; margin-left: 6px; font-size: 12px; }
   .sport-pill.active .count { background: rgba(255,255,255,.25); }
+  .filter-bar { display: flex; gap: 8px; overflow-x: auto; padding: 0 2px 10px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; align-items: center; }
+  .filter-label { flex: 0 0 auto; color: #94a3b8; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; }
+  .filter-pill { flex: 0 0 auto; background: #0e1729; color: #cbd5e1; border: 1px solid rgba(148,163,184,.3); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .filter-pill:hover { border-color: #22d3ee; color: #ffffff; }
+  .filter-pill.active { background: rgba(34,211,238,.16); border-color: #22d3ee; color: #ffffff; }
+  .filter-pill .count { background: rgba(255,255,255,.14); border-radius: 999px; padding: 0 6px; margin-left: 5px; font-size: 11px; }
   section.sport { margin-bottom: 22px; }
   section.sport h2 { font-size: 15px; padding: 8px 2px; border-bottom: 2px solid rgba(34,211,238,.35); display: flex; justify-content: space-between; color: #ffffff; }
   section.sport h2 .count { color: #94a3b8; font-weight: 700; font-size: 13px; }
@@ -160,6 +166,8 @@
 
   <div class="source-note" id="sourceNote">Loading latest bets…</div>
   <nav class="sports-bar" id="sportsBar" aria-label="Sports"></nav>
+  <nav class="filter-bar" id="dateBar" aria-label="Date filter"></nav>
+  <nav class="filter-bar" id="resultBar" aria-label="Result filter"></nav>
   <div id="sections"></div>
 
   <section class="tools" aria-label="Tools and help">
@@ -242,6 +250,8 @@ var BETS = [];
 var PRESETS = [1000, 5000, 10000, 25000];
 var totalAmount = 10000;
 var activeSport = "all";
+var activeDate = "all-upcoming";
+var activeResult = "all";
 
 function fmt(n) {
   return "₹" + Math.round(n).toLocaleString("en-IN");
@@ -278,6 +288,28 @@ function fmtStart(bet) {
   if (t === null) return bet.starts || "";
   return new Date(t).toLocaleString("en-IN", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 }
+function startOfDay(d) { var x = new Date(d); x.setHours(0,0,0,0); return x.getTime(); }
+function matchesDate(bet) {
+  var t = parseStart(bet);
+  if (t === null) return false;
+  var now = Date.now();
+  if (t <= now) return false;
+  var today = startOfDay(now), day = 86400000;
+  if (activeDate === "today") return t >= today && t < today + day;
+  if (activeDate === "tomorrow") return t >= today + day && t < today + 2 * day;
+  if (activeDate === "next-7-days") return t < today + 7 * day;
+  return true; // all-upcoming
+}
+function betResultKind(bet) {
+  var m = betMath(bet, totalAmount);
+  return m.profit > 0.5 ? "profit" : (m.profit < -0.5 ? "loss" : "even");
+}
+function matchesResult(bet) {
+  return activeResult === "all" || betResultKind(bet) === activeResult;
+}
+function filteredBets() {
+  return BETS.filter(function (b) { return matchesDate(b) && matchesResult(b); });
+}
 function renderPresets() {
   var row = document.getElementById("presetRow");
   var html = "";
@@ -298,13 +330,52 @@ function renderPresets() {
   });
 }
 
+function renderFilters() {
+  var dates = [
+    { key: "all-upcoming", label: "All upcoming" },
+    { key: "today", label: "Today" },
+    { key: "tomorrow", label: "Tomorrow" },
+    { key: "next-7-days", label: "Next 7 days" }
+  ];
+  var results = [
+    { key: "all", label: "All results" },
+    { key: "profit", label: "🟢 Profit" },
+    { key: "even", label: "⚪ Break-even" },
+    { key: "loss", label: "🟠 Small loss" }
+  ];
+  var savedDate = activeDate, savedResult = activeResult;
+  var dateHtml = '<span class="filter-label">Date</span>';
+  dates.forEach(function (d) {
+    activeDate = d.key;
+    var n = BETS.filter(function (b) { return matchesDate(b) && matchesResult(b); }).length;
+    dateHtml += '<button class="filter-pill' + (savedDate === d.key ? " active" : "") + '" data-date="' + d.key + '">' + d.label + '<span class="count">' + n + "</span></button>";
+  });
+  activeDate = savedDate;
+  var resultHtml = '<span class="filter-label">Result</span>';
+  results.forEach(function (r) {
+    activeResult = r.key;
+    var n = BETS.filter(function (b) { return matchesDate(b) && matchesResult(b); }).length;
+    resultHtml += '<button class="filter-pill' + (savedResult === r.key ? " active" : "") + '" data-result="' + r.key + '">' + r.label + '<span class="count">' + n + "</span></button>";
+  });
+  activeResult = savedResult;
+  var dateBar = document.getElementById("dateBar");
+  var resultBar = document.getElementById("resultBar");
+  dateBar.innerHTML = dateHtml;
+  resultBar.innerHTML = resultHtml;
+  dateBar.querySelectorAll("[data-date]").forEach(function (btn) {
+    btn.addEventListener("click", function () { activeDate = btn.getAttribute("data-date"); renderAll(); });
+  });
+  resultBar.querySelectorAll("[data-result]").forEach(function (btn) {
+    btn.addEventListener("click", function () { activeResult = btn.getAttribute("data-result"); renderAll(); });
+  });
+}
 function renderSportsBar() {
   var bar = document.getElementById("sportsBar");
-  var upcomingCount = BETS.filter(isUpcoming).length;
-  var html = '<button class="sport-pill' + (activeSport === "all" ? " active" : "") + '" data-sport="all">All sports<span class="count">' + BETS.length + "</span></button>";
+  var upcomingCount = filteredBets().length;
+  var html = '<button class="sport-pill' + (activeSport === "all" ? " active" : "") + '" data-sport="all">All sports<span class="count">' + filteredBets().length + "</span></button>";
   html += '<button class="sport-pill' + (activeSport === "upcoming" ? " active" : "") + '" data-sport="upcoming">🗓️ Upcoming<span class="count">' + upcomingCount + "</span></button>";
   SPORTS.forEach(function (s) {
-    var n = BETS.filter(function (b) { return b.sport === s.key; }).length;
+    var n = filteredBets().filter(function (b) { return b.sport === s.key; }).length;
     html += '<button class="sport-pill' + (activeSport === s.key ? " active" : "") + '" data-sport="' + s.key + '">' + esc(s.label) + '<span class="count">' + n + "</span></button>";
   });
   bar.innerHTML = html;
@@ -403,11 +474,11 @@ function renderSections() {
   var wrap = document.getElementById("sections");
   var html = "";
   if (activeSport === "upcoming") {
-    var upcoming = sortByStart(BETS.filter(isUpcoming));
+    var upcoming = sortByStart(filteredBets());
     html += '<section class="sport"><h2><span>🗓️ Upcoming bets</span><span class="count">' +
       upcoming.length + (upcoming.length === 1 ? " bet" : " bets") + "</span></h2>";
     if (upcoming.length === 0) {
-      html += '<div class="empty">No upcoming bets right now. New pre-match bets will appear here, earliest first.</div>';
+      html += '<div class="empty">No upcoming bets match these filters. Try All upcoming or All results.</div>';
     } else {
       upcoming.forEach(function (bet) { html += betBox(bet); });
     }
@@ -427,11 +498,11 @@ function renderSections() {
   }
   SPORTS.forEach(function (s) {
     if (activeSport !== "all" && activeSport !== s.key) return;
-    var bets = sortByStart(BETS.filter(function (b) { return b.sport === s.key; }));
+    var bets = sortByStart(filteredBets().filter(function (b) { return b.sport === s.key; }));
     html += '<section class="sport"><h2><span>' + esc(s.label) + '</span><span class="count">' +
       bets.length + (bets.length === 1 ? " bet" : " bets") + "</span></h2>";
     if (bets.length === 0) {
-      html += '<div class="empty">No bets right now in this sport.</div>';
+      html += '<div class="empty">No bets match these filters in this sport.</div>';
     } else {
       bets.forEach(function (bet) { html += betBox(bet); });
     }
@@ -478,6 +549,7 @@ function fallbackCopy(text) {
 function renderAll() {
   renderPresets();
   renderSportsBar();
+  renderFilters();
   renderSections();
 }
 renderAll();
@@ -532,6 +604,7 @@ function applyBets(result, originLabel) {
       (originLabel ? " (" + originLabel + ")" : "") + ".";
   }
   renderSportsBar();
+  renderFilters();
   renderSections();
   return true;
 }
