@@ -69,6 +69,6 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-31T14:56:02Z",
-  "sourceNote": "Checked 31 Dec 2026 ~20:25 IST: Oddspedia Sure Bets (no Stake sure bet listed) + The Odds API fresh odds; stale, untrusted-hedge and imminent bets removed. Retained bets keep direct hedge links; verify odds before betting."
+  "updatedAt": "2026-12-31T15:03:00Z",
+  "sourceNote": "Checked 31 Dec 2026 ~20:32 IST: Oddspedia Sure Bets (no Stake sure bet listed after refresh) + The Odds API cached odds (no Stake leg). OddsPapi quota exhausted (429), so retained Stake bets preserved with direct hedge links; verify odds before betting."
 }
