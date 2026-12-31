@@ -82,6 +82,9 @@
   .card-head { display: flex; align-items: center; gap: 10px; background: linear-gradient(90deg, #1d3557, #16283f); padding: 9px 14px; border-bottom: 1px solid rgba(148,163,184,.22); }
   .sport-icon { font-size: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(148,163,184,.35); border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
   .league { color: #cbd5e1; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; font-size: 13px; }
+  .live-badge { background: #dc2626; color: #ffffff; font-size: 11px; font-weight: 900; letter-spacing: 1px; padding: 3px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; }
+  .live-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ffffff; animation: livePulse 1.2s infinite; }
+  @keyframes livePulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
   .card-date { margin-left: auto; color: #e2e8f0; font-weight: 700; font-size: 13px; white-space: nowrap; }
   .card-body { display: flex; gap: 14px; padding: 14px; align-items: flex-start; }
   .teams { flex: 1 1 auto; min-width: 0; }
@@ -289,16 +292,22 @@ function fmtStart(bet) {
   return new Date(t).toLocaleString("en-IN", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 }
 function startOfDay(d) { var x = new Date(d); x.setHours(0,0,0,0); return x.getTime(); }
+function isLive(bet) {
+  if (!bet) return false;
+  if (bet.live === true || bet.isLive === true || bet.inPlay === true || bet.inplay === true) return true;
+  var st = String(bet.status || bet.state || "").trim().toLowerCase();
+  return st === "live" || st === "in-play" || st === "inplay" || st === "in play" || st === "playing";
+}
 function matchesDate(bet) {
+  if (activeDate === "live") return isLive(bet);
   var t = parseStart(bet);
-  if (t === null) return false;
+  if (t === null) return isLive(bet) && activeDate === "all-upcoming";
   var now = Date.now();
-  if (t <= now) return false;
   var today = startOfDay(now), day = 86400000;
-  if (activeDate === "today") return t >= today && t < today + day;
+  if (activeDate === "today") return t >= today && t < today + day && (t > now || isLive(bet));
   if (activeDate === "tomorrow") return t >= today + day && t < today + 2 * day;
-  if (activeDate === "next-7-days") return t < today + 7 * day;
-  return true; // all-upcoming
+  if (activeDate === "next-7-days") return t < today + 7 * day && (t > now || isLive(bet));
+  return t > now || isLive(bet); // all-upcoming (live bets included)
 }
 function betResultKind(bet) {
   var m = betMath(bet, totalAmount);
@@ -333,6 +342,7 @@ function renderPresets() {
 function renderFilters() {
   var dates = [
     { key: "all-upcoming", label: "All upcoming" },
+    { key: "live", label: "🔴 Live" },
     { key: "today", label: "Today" },
     { key: "tomorrow", label: "Tomorrow" },
     { key: "next-7-days", label: "Next 7 days" }
@@ -417,6 +427,7 @@ function betBox(bet) {
   var html = '<article class="bet-card">';
   html += '<div class="card-head"><div class="sport-icon">' + esc(sportIcon(bet.sport)) + '</div>';
   html += '<div class="league">' + esc(bet.league || bet.sport) + '</div>';
+  if (isLive(bet)) html += '<span class="live-badge">LIVE</span>';
   html += '<div class="card-date">' + esc(fmtStart(bet)) + "</div></div>";
 
   html += '<div class="card-body"><div class="teams">';
@@ -580,6 +591,8 @@ function normalizeBets(data) {
       sourceUrl: bet.sourceUrl || "#",
       oddsChecked: bet.oddsChecked || "",
       note: bet.note || "",
+      status: bet.status || bet.state || "",
+      live: bet.live === true || bet.isLive === true || bet.inPlay === true || bet.inplay === true,
       legs: bet.legs.map(function (l) {
         return { site: l.site, outcome: l.outcome, odds: Number(l.odds), url: (typeof l.url === "string" && /^https?:\/\//.test(l.url)) ? l.url : "" };
       })
