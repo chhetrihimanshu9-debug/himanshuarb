@@ -1,1 +1,130 @@
-{"bets":[{"arbPct":0.9091,"event":"Linkopings HC vs Frolunda HC","league":"Sweden SHL","legs":[{"odds":2.22,"outcome":"Over 5.5","site":"Stake","url":"https://stake.jp/sports/ice-hockey/sweden/shl/1798909200000-linkopings-hc-frolunda-hc"},{"odds":1.85,"outcome":"Under 5.5","site":"bet365","url":"https://www.bet365.com/#/AC/B17/C21191202/D19/E27550899/F19/I0/"}],"market":"Total goals 5.5","note":"Stake Total (Incl. Overtime and Penalties) - confirm Bet365 settles the same way. Verify odds before betting.","oddsChecked":"2026-12-31T22:55:00+05:30","sourceName":"Surebet.com","sourceUrl":"https://en.surebet.com/surebets","sport":"ice hockey","stakeCombo":true,"stakePresent":true,"starts":"2027-01-02T17:00:00.000Z"},{"arbPct":-0.0333,"event":"Gloucester Rugby vs Bristol Bears","league":"English Premiership","legs":[{"odds":23.0,"outcome":"Draw","site":"Stake","url":"https://stake.jp/sports/e/e/e-e/46979857-gloucester-rugby-bristol-bears"},{"odds":1.49,"outcome":"Gloucester Rugby","site":"betfair-ex","url":"https://www.betfair.com/exchange/plus/en/e/e/e-e-36478250"},{"odds":3.5,"outcome":"Bristol Bears","site":"betway","url":"https://betway.com/g/en/sports/evt/17642720"}],"market":"1X2","note":"Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.","oddsChecked":"2026-12-31T18:50:40+05:30","sourceName":"OddsPapi","sourceUrl":"https://oddspapi.io","sport":"rugby","stakeCombo":true,"stakePresent":true,"starts":"2027-01-01T19:45:00.000Z"},{"arbPct":-0.2481,"event":"Latvia U20 vs Switzerland U20","league":"U20 World Championship","legs":[{"odds":4.7,"outcome":"Latvia U20","site":"Stake","url":"https://stake.jp/sports/e/e/e-e/1798740000000-latvia-switzerland"},{"odds":5.5,"outcome":"Draw","site":"bet365","url":"https://www.bet365.com/#/AC/B17/C21188993/D19/E27380392/F19/"},{"odds":1.645,"outcome":"Switzerland U20","site":"draftkings","url":"https://sportsbook.draftkings.com/event/35271647"}],"market":"Regular Time Result","note":"Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.","oddsChecked":"2026-12-31T18:49:01+05:30","sourceName":"OddsPapi","sourceUrl":"https://oddspapi.io","sport":"ice hockey","stakeCombo":true,"stakePresent":true,"starts":"2026-12-31T18:00:00.000Z"}],"sourceNote":"Synced from himanshuarb scanner + APIs.","updatedAt":"2026-12-31T17:25:52.000Z"}
+{
+ "bets": [
+  {
+   "sport": "ice hockey",
+   "event": "Finland U20 vs Slovakia U20",
+   "league": "U20 World Championship",
+   "market": "Regular Time 1X2",
+   "starts": "2026-12-31T20:30:00.000Z",
+   "sourceName": "Surebet.com",
+   "sourceUrl": "https://en.surebet.com/surebets",
+   "oddsChecked": "2026-12-31T23:05:00+05:30",
+   "note": "Verify odds before betting.",
+   "arbPct": 0.93,
+   "stakePresent": true,
+   "stakeCombo": true,
+   "legs": [
+    {
+     "site": "Stake",
+     "outcome": "Draw",
+     "odds": 5.4,
+     "url": "https://stake.jp/sports/ice-hockey/international/u20-world-championship/1798749000000-finland-slovakia"
+    },
+    {
+     "site": "Stake",
+     "outcome": "Slovakia U20",
+     "odds": 7.2,
+     "url": "https://stake.jp/sports/ice-hockey/international/u20-world-championship/1798749000000-finland-slovakia"
+    },
+    {
+     "site": "DraftKings",
+     "outcome": "Finland U20",
+     "odds": 1.5,
+     "url": "https://sportsbook.draftkings.com"
+    }
+   ]
+  },
+  {
+   "sport": "ice hockey",
+   "event": "Linkopings HC vs Frolunda HC",
+   "league": "Sweden SHL",
+   "market": "Total goals 5.5",
+   "starts": "2027-01-02T17:00:00.000Z",
+   "sourceName": "Surebet.com",
+   "sourceUrl": "https://en.surebet.com/surebets",
+   "oddsChecked": "2026-12-31T23:05:00+05:30",
+   "note": "Stake Total (Incl. Overtime and Penalties) - confirm Bet365 settles the same way. Verify odds before betting.",
+   "arbPct": 0.9091,
+   "stakePresent": true,
+   "stakeCombo": true,
+   "legs": [
+    {
+     "site": "Stake",
+     "outcome": "Over 5.5",
+     "odds": 2.22,
+     "url": "https://stake.jp/sports/ice-hockey/sweden/shl/1798909200000-linkopings-hc-frolunda-hc"
+    },
+    {
+     "site": "bet365",
+     "outcome": "Under 5.5",
+     "odds": 1.85,
+     "url": "https://www.bet365.com/#/AC/B17/C21191202/D19/E27550899/F19/I0/"
+    }
+   ]
+  },
+  {
+   "sport": "basketball",
+   "event": "Phoenix Suns vs New York Knicks",
+   "league": "NBA",
+   "market": "Phoenix Suns total 3-pointers 12.5",
+   "starts": "2027-01-01T02:00:00.000Z",
+   "sourceName": "Surebet.com",
+   "sourceUrl": "https://en.surebet.com/surebets",
+   "oddsChecked": "2026-12-31T23:05:00+05:30",
+   "note": "Verify odds before betting.",
+   "arbPct": 0.81,
+   "stakePresent": true,
+   "stakeCombo": true,
+   "legs": [
+    {
+     "site": "Stake",
+     "outcome": "Over 12.5",
+     "odds": 1.82,
+     "url": "https://stake.jp/sports/basketball/usa/nba/1798768800000-phoenix-suns-new-york-knicks"
+    },
+    {
+     "site": "1xBet",
+     "outcome": "Under 12.5",
+     "odds": 2.26,
+     "url": "https://1xbet.com"
+    }
+   ]
+  },
+  {
+   "sport": "football",
+   "event": "Swansea City vs Charlton Athletic",
+   "league": "England Championship",
+   "market": "Corners 1X2",
+   "starts": "2027-01-01T15:00:00.000Z",
+   "sourceName": "Surebet.com",
+   "sourceUrl": "https://en.surebet.com/surebets",
+   "oddsChecked": "2026-12-31T23:05:00+05:30",
+   "note": "Most corners market. Verify odds before betting.",
+   "arbPct": 0.61,
+   "stakePresent": true,
+   "stakeCombo": true,
+   "legs": [
+    {
+     "site": "Stake",
+     "outcome": "Swansea City corners",
+     "odds": 1.31,
+     "url": "https://stake.jp/sports/soccer/england/championship/1798815600000-swansea-city-charlton-athletic"
+    },
+    {
+     "site": "1xBet",
+     "outcome": "Draw corners",
+     "odds": 11.4,
+     "url": "https://1xbet.com"
+    },
+    {
+     "site": "1xBet",
+     "outcome": "Charlton Athletic corners",
+     "odds": 7.0,
+     "url": "https://1xbet.com"
+    }
+   ]
+  }
+ ],
+ "updatedAt": "2026-12-31T17:36:20.869280Z",
+ "sourceNote": "Synced from himanshuarb scanner + APIs."
+}
