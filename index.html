@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>himanshuarb — Sports Arbitrage Scanner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: radial-gradient(1100px 520px at 50% -120px, #12365e 0%, #0b1220 55%); background-color: #0b1220; color: #f8fafc; font-size: 14px; line-height: 1.45; min-height: 100vh; }
+  a { color: #22d3ee; word-break: break-all; }
+  a:hover { color: #67e8f9; }
+  header { background: rgba(11,18,32,.92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(34,211,238,.28); padding: 14px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 10; box-shadow: 0 8px 28px rgba(0,0,0,.35); }
+  .logo { font-size: 22px; font-weight: 900; letter-spacing: .3px; color: #ffffff; }
+  .logo span { color: #22d3ee; }
+  .tagline { color: #a5b4c9; font-size: 12px; }
+  .snapshot-badge { margin-left: auto; background: rgba(34,197,94,.14); color: #4ade80; border: 1px solid rgba(34,197,94,.55); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .refresh-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#22c55e; margin-right:6px; animation:pulse 1.6s infinite; }
+  @keyframes pulse { 0%{opacity:1} 50%{opacity:.35} 100%{opacity:1} }
+  .source-note { color:#7d8da6; font-size:12px; margin:-4px 2px 12px; }
+  main { max-width: 880px; margin: 0 auto; padding: 16px 12px 40px; }
+  .warning { background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.6); color: #fde68a; border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
+  .controls { background: linear-gradient(180deg, #111c30, #0e1729); border: 1px solid rgba(148,163,184,.22); border-radius: 14px; padding: 12px; margin-bottom: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.32); }
+  .controls label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
+  .preset-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .preset { background: #16233c; color: #e2e8f0; border: 1px solid rgba(148,163,184,.35); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .preset:hover { border-color: #22d3ee; color: #ffffff; }
+  .preset.active { background: linear-gradient(90deg, #0891b2, #14b8a6); border-color: #22d3ee; color: #ffffff; box-shadow: 0 0 0 1px rgba(34,211,238,.35), 0 6px 18px rgba(8,145,178,.35); }
+  .custom-amount { display: flex; align-items: center; gap: 6px; margin-left: auto; color: #a5b4c9; }
+  .custom-amount input { width: 110px; background: #0b1220; border: 1px solid rgba(148,163,184,.4); color: #ffffff; border-radius: 8px; padding: 7px 9px; font-size: 14px; outline: none; }
+  .custom-amount input:focus { border-color: #22d3ee; box-shadow: 0 0 0 2px rgba(34,211,238,.25); }
+  .guide { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: #a5b4c9; margin-top: 10px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+  .sports-bar { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .sport-pill { flex: 0 0 auto; background: #111c30; color: #e2e8f0; border: 1px solid rgba(148,163,184,.3); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .sport-pill:hover { border-color: #22d3ee; }
+  .sport-pill.active { background: linear-gradient(90deg, #0891b2, #14b8a6); border-color: #22d3ee; color: #ffffff; box-shadow: 0 6px 18px rgba(8,145,178,.35); }
+  .sport-pill .count { background: rgba(255,255,255,.14); border-radius: 999px; padding: 0 7px; margin-left: 6px; font-size: 12px; }
+  .sport-pill.active .count { background: rgba(255,255,255,.25); }
+  section.sport { margin-bottom: 22px; }
+  section.sport h2 { font-size: 15px; padding: 8px 2px; border-bottom: 2px solid rgba(34,211,238,.35); display: flex; justify-content: space-between; color: #ffffff; }
+  section.sport h2 .count { color: #94a3b8; font-weight: 700; font-size: 13px; }
+  .empty { color: #7d8da6; font-size: 13px; padding: 14px 4px; }
+  .end-marker { text-align: center; color: #5b6b84; font-size: 12px; padding: 8px 0 2px; }
+  .bet-box { background: linear-gradient(180deg, #12203a, #0e1729); border: 1px solid rgba(148,163,184,.24); border-radius: 14px; padding: 12px; margin-top: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.38); }
+  .bet-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: flex-start; }
+  .match { font-size: 16px; font-weight: 800; color: #ffffff; }
+  .meta { color: #94a3b8; font-size: 12px; margin-top: 2px; }
+  .verdict { font-weight: 900; font-size: 14px; padding: 5px 11px; border-radius: 8px; white-space: nowrap; }
+  .verdict.profit { background: rgba(34,197,94,.16); color: #4ade80; border: 1px solid rgba(34,197,94,.6); }
+  .verdict.loss { background: rgba(245,158,11,.15); color: #fbbf24; border: 1px solid rgba(245,158,11,.6); }
+  .verdict.even { background: rgba(148,163,184,.15); color: #e2e8f0; border: 1px solid rgba(148,163,184,.45); }
+  .sites-line { color: #a5b4c9; font-size: 12px; margin: 8px 0 4px; }
+  .leg { border-top: 1px solid rgba(148,163,184,.18); padding: 9px 0; }
+  .leg-line { font-size: 14px; color: #e2e8f0; }
+  .leg-line .site { font-weight: 800; color: #ffffff; }
+  .leg-line .amount { font-weight: 900; color: #ffffff; }
+  .leg-line .odds { color: #2dd4bf; font-weight: 800; }
+  .stake-tag { background: linear-gradient(90deg, #0891b2, #14b8a6); color: #ffffff; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+  .hedge-tag { background: rgba(148,163,184,.16); color: #cbd5e1; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+  .leg-link { font-size: 12px; margin-top: 4px; user-select: all; }
+  .leg-actions { display: flex; gap: 8px; margin-top: 7px; flex-wrap: wrap; }
+  .btn { border-radius: 8px; padding: 7px 13px; font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn-bet { background: linear-gradient(90deg, #0891b2, #14b8a6); color: #ffffff; border: 1px solid rgba(34,211,238,.7); box-shadow: 0 6px 18px rgba(8,145,178,.3); }
+  .btn-bet:hover { color: #ffffff; filter: brightness(1.12); }
+  .btn-copy { background: #16233c; color: #e2e8f0; border: 1px solid rgba(148,163,184,.4); }
+  .btn-copy:hover { border-color: #22d3ee; }
+  .btn-copy.copied { background: rgba(34,197,94,.16); border-color: #22c55e; color: #4ade80; }
+  .summary { display: flex; gap: 10px; flex-wrap: wrap; background: rgba(11,18,32,.72); border: 1px solid rgba(34,211,238,.28); border-radius: 10px; padding: 10px 12px; margin-top: 6px; font-size: 13px; color: #cbd5e1; }
+  .summary b { color: #ffffff; }
+  .summary .loss-text { color: #fbbf24; font-weight: 900; }
+  .summary .profit-text { color: #4ade80; font-weight: 900; }
+  .checked { color: #7d8da6; font-size: 12px; margin-top: 9px; }
+  footer { color: #7d8da6; font-size: 12px; text-align: center; padding: 18px 12px 30px; }
+  @media (max-width: 560px) { .custom-amount { margin-left: 0; } .match { font-size: 15px; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">himanshu<span>arb</span></div>
+    <div class="tagline">Sports arbitrage scanner — Stake on one side, hedge on another site</div>
+  </div>
+  <div class="snapshot-badge" id="refreshBadge"><span class="refresh-dot"></span>Auto-refresh on · updates every 60s</div>
+</header>
+
+<main>
+  <div class="warning">⚠️ Odds change fast. Always verify the odds on Stake and the other site before placing any bet. Amounts below are calculated from the odds shown.</div>
+
+  <div class="controls">
+    <label for="customAmount">Total bet amount (₹)</label>
+    <div class="preset-row" id="presetRow"></div>
+    <div class="guide">
+      <span><span class="dot" style="background:#22c55e"></span>Green = profit</span>
+      <span><span class="dot" style="background:#94a3b8"></span>Grey = break-even</span>
+      <span><span class="dot" style="background:#f59e0b"></span>Amber = small loss</span>
+    </div>
+  </div>
+
+  <div class="source-note" id="sourceNote">Loading latest bets…</div>
+  <nav class="sports-bar" id="sportsBar" aria-label="Sports"></nav>
+  <div id="sections"></div>
+</main>
+
+<footer>himanshuarb — for review only. Bets auto-refresh every 60 seconds. Verify odds before betting.</footer>
+
+<script>
+var SPORTS = [
+  { key: "cricket", label: "🏏 Cricket" },
+  { key: "football", label: "⚽ Football" },
+  { key: "tennis", label: "🎾 Tennis" },
+  { key: "basketball", label: "🏀 Basketball" },
+  { key: "ice-hockey", label: "🏒 Ice Hockey" },
+  { key: "volleyball", label: "🏐 Volleyball" },
+  { key: "handball", label: "🤾 Handball" },
+  { key: "american-football", label: "🏈 American Football" }
+];
+
+var BETS = [];
+
+var PRESETS = [1000, 5000, 10000, 25000];
+var totalAmount = 10000;
+var activeSport = "all";
+
+function fmt(n) {
+  return "₹" + Math.round(n).toLocaleString("en-IN");
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function betMath(bet, total) {
+  var implied = bet.legs.reduce(function (sum, leg) { return sum + 1 / leg.odds; }, 0);
+  var stakes = bet.legs.map(function (leg) { return total * (1 / leg.odds) / implied; });
+  var back = total / implied;
+  return { stakes: stakes, back: back, profit: back - total, pct: (back / total - 1) * 100 };
+}
+
+function renderPresets() {
+  var row = document.getElementById("presetRow");
+  var html = "";
+  PRESETS.forEach(function (p) {
+    html += '<button class="preset' + (totalAmount === p ? " active" : "") + '" data-amount="' + p + '">' + fmt(p) + "</button>";
+  });
+  html += '<span class="custom-amount"><span>₹</span><input id="customAmount" type="number" min="1" step="any" value="' + totalAmount + '" aria-label="Custom total amount"></span>';
+  row.innerHTML = html;
+  row.querySelectorAll(".preset").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      totalAmount = Number(btn.getAttribute("data-amount"));
+      renderAll();
+    });
+  });
+  document.getElementById("customAmount").addEventListener("change", function (e) {
+    var v = Number(e.target.value);
+    if (v > 0) { totalAmount = v; renderAll(); }
+  });
+}
+
+function renderSportsBar() {
+  var bar = document.getElementById("sportsBar");
+  var html = '<button class="sport-pill' + (activeSport === "all" ? " active" : "") + '" data-sport="all">All sports<span class="count">' + BETS.length + "</span></button>";
+  SPORTS.forEach(function (s) {
+    var n = BETS.filter(function (b) { return b.sport === s.key; }).length;
+    html += '<button class="sport-pill' + (activeSport === s.key ? " active" : "") + '" data-sport="' + s.key + '">' + esc(s.label) + '<span class="count">' + n + "</span></button>";
+  });
+  bar.innerHTML = html;
+  bar.querySelectorAll(".sport-pill").forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      activeSport = pill.getAttribute("data-sport");
+      renderAll();
+    });
+  });
+}
+
+function betBox(bet) {
+  var m = betMath(bet, totalAmount);
+  var verdictClass = m.profit > 0.5 ? "profit" : (m.profit < -0.5 ? "loss" : "even");
+  var verdictText = m.profit > 0.5 ? "You profit +" + fmt(m.profit)
+    : (m.profit < -0.5 ? "You lose " + fmt(-m.profit) : "Break-even");
+  var sites = [];
+  bet.legs.forEach(function (leg) { if (sites.indexOf(leg.site) === -1) sites.push(leg.site); });
+
+  var html = '<article class="bet-box">';
+  html += '<div class="bet-head"><div><div class="match">' + esc(bet.event) + '</div>';
+  html += '<div class="meta">' + esc(bet.league) + " · " + esc(bet.market) + " · " + esc(bet.starts) + "</div></div>";
+  html += '<div class="verdict ' + verdictClass + '">' + verdictText + " (" + (m.pct >= 0 ? "+" : "") + m.pct.toFixed(2) + "%)</div></div>";
+  html += '<div class="sites-line">Bet on these sites: ' + esc(sites.join(" + ")) + "</div>";
+
+  bet.legs.forEach(function (leg, i) {
+    var tag = leg.site === "Stake"
+      ? '<span class="stake-tag">STAKE</span>'
+      : '<span class="hedge-tag">OTHER SITE (HEDGE)</span>';
+    html += '<div class="leg">';
+    html += '<div class="leg-line"><span class="site">' + esc(leg.site) + ":</span> " + esc(leg.outcome) +
+      ' <span class="amount">' + fmt(m.stakes[i]) + '</span> @ <span class="odds">' + leg.odds.toFixed(2) + "</span>" + tag + "</div>";
+    html += '<div class="leg-link"><a href="' + esc(leg.url) + '" target="_blank" rel="noopener noreferrer">' + esc(leg.url) + "</a></div>";
+    html += '<div class="leg-actions">';
+    html += '<a class="btn btn-bet" href="' + esc(leg.url) + '" target="_blank" rel="noopener noreferrer">Bet on ' + esc(leg.site) + "</a>";
+    html += '<button class="btn btn-copy" data-copy="' + esc(leg.url) + '">Copy link</button>';
+    html += "</div></div>";
+  });
+
+  var resultText = m.profit >= 0
+    ? '<span class="profit-text">Profit +' + fmt(m.profit) + "</span>"
+    : '<span class="loss-text">Loss ' + fmt(-m.profit) + "</span>";
+  html += '<div class="summary"><span>Total <b>' + fmt(totalAmount) + '</b></span><span>You get back <b>' + fmt(m.back) +
+    "</b></span><span>" + resultText + " (" + (m.pct >= 0 ? "+" : "") + m.pct.toFixed(2) + "%)</span></div>";
+  html += '<div class="checked">Odds last checked: ' + esc(bet.oddsChecked) +
+    ' · Source: <a href="' + esc(bet.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(bet.sourceName) + "</a>" +
+    (bet.note ? " · " + esc(bet.note) : "") + "</div>";
+  html += "</article>";
+  return html;
+}
+
+function renderSections() {
+  var wrap = document.getElementById("sections");
+  var html = "";
+  SPORTS.forEach(function (s) {
+    if (activeSport !== "all" && activeSport !== s.key) return;
+    var bets = BETS.filter(function (b) { return b.sport === s.key; });
+    html += '<section class="sport"><h2><span>' + esc(s.label) + '</span><span class="count">' +
+      bets.length + (bets.length === 1 ? " bet" : " bets") + "</span></h2>";
+    if (bets.length === 0) {
+      html += '<div class="empty">No bets right now in this sport.</div>';
+    } else {
+      bets.forEach(function (bet) { html += betBox(bet); });
+    }
+    html += '<div class="end-marker">— End of ' + esc(s.label.replace(/^\S+\s/, "")) + " —</div></section>";
+  });
+  wrap.innerHTML = html;
+  wrap.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () { copyLink(btn, btn.getAttribute("data-copy")); });
+  });
+}
+
+function copyLink(btn, url) {
+  function done() {
+    var old = btn.textContent;
+    btn.textContent = "Copied ✓";
+    btn.classList.add("copied");
+    setTimeout(function () { btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(url); done(); });
+  } else {
+    fallbackCopy(url);
+    done();
+  }
+}
+function fallbackCopy(text) {
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function renderAll() {
+  renderPresets();
+  renderSportsBar();
+  renderSections();
+}
+renderAll();
+
+// ---- Auto-refresh: bets.json (same origin, cache-busted) every 60s ----
+var lastUpdatedText = "";
+function validLeg(leg) {
+  return leg && leg.site && leg.outcome && Number(leg.odds) > 1 &&
+    typeof leg.url === "string" && /^https?:\/\//.test(leg.url);
+}
+function normalizeBets(data) {
+  var list = Array.isArray(data) ? data : (data && data.bets);
+  if (!Array.isArray(list)) return null;
+  var clean = list.filter(function (bet) {
+    return bet && bet.event && bet.sport && Array.isArray(bet.legs) &&
+      bet.legs.length >= 2 && bet.legs.every(validLeg) &&
+      bet.legs.some(function (l) { return /^stake$/i.test(l.site); });
+  }).map(function (bet) {
+    return {
+      sport: String(bet.sport).toLowerCase(),
+      event: bet.event,
+      league: bet.league || "",
+      market: bet.market || "",
+      starts: bet.starts || "",
+      sourceName: bet.sourceName || "himanshuarb",
+      sourceUrl: bet.sourceUrl || "#",
+      oddsChecked: bet.oddsChecked || "",
+      note: bet.note || "",
+      legs: bet.legs.map(function (l) {
+        return { site: l.site, outcome: l.outcome, odds: Number(l.odds), url: l.url };
+      })
+    };
+  });
+  return { bets: clean, note: (data && data.sourceNote) || "", updatedAt: (data && data.updatedAt) || "" };
+}
+function applyBets(result, originLabel) {
+  if (!result) return false;
+  BETS = result.bets;
+  var when = result.updatedAt ? new Date(result.updatedAt) : new Date();
+  lastUpdatedText = isNaN(when) ? "" : when.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  var badge = document.getElementById("refreshBadge");
+  if (badge) {
+    badge.innerHTML = '<span class="refresh-dot"></span>Auto-refresh on' +
+      (lastUpdatedText ? " · updated " + esc(lastUpdatedText) : "");
+  }
+  var note = document.getElementById("sourceNote");
+  if (note) {
+    note.textContent = (result.note ? result.note + " " : "") +
+      "Showing " + BETS.length + (BETS.length === 1 ? " bet" : " bets") +
+      (originLabel ? " (" + originLabel + ")" : "") + ".";
+  }
+  renderSportsBar();
+  renderSections();
+  return true;
+}
+function fetchJson(url) {
+  return fetch(url, { cache: "no-store" }).then(function (res) {
+    if (!res.ok) throw new Error("bad status");
+    return res.json();
+  });
+}
+function refreshBets() {
+  fetchJson("bets.json?t=" + Date.now())
+    .then(function (data) {
+      if (!applyBets(normalizeBets(data), "live check")) throw new Error("empty");
+    })
+    .catch(function () {
+      var note = document.getElementById("sourceNote");
+      if (note) note.textContent = "Could not fetch fresh bets. Auto-refresh will retry in 60 seconds.";
+    });
+}
+setInterval(refreshBets, 60000);
+refreshBets();
+</script>
+</body>
+</html>
