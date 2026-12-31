@@ -1,74 +1,74 @@
 {
-  "bets": [
+ "bets": [
+  {
+   "sport": "rugby",
+   "event": "Gloucester Rugby vs Bristol Bears",
+   "league": "English Premiership",
+   "market": "1X2",
+   "starts": "2027-01-01T19:45:00.000Z",
+   "sourceName": "OddsPapi",
+   "sourceUrl": "https://oddspapi.io",
+   "oddsChecked": "2026-12-31T18:50:40+05:30",
+   "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
+   "arbPct": -0.0333,
+   "stakePresent": true,
+   "stakeCombo": true,
+   "legs": [
     {
-      "sport": "rugby",
-      "event": "Gloucester Rugby vs Bristol Bears",
-      "league": "English Premiership",
-      "market": "1X2",
-      "starts": "2027-01-01T19:45:00.000Z",
-      "sourceName": "OddsPapi",
-      "sourceUrl": "https://oddspapi.io",
-      "oddsChecked": "2026-12-31T18:50:40+05:30",
-      "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
-      "arbPct": -0.0333,
-      "stakePresent": true,
-      "stakeCombo": true,
-      "legs": [
-        {
-          "site": "Stake",
-          "outcome": "Draw",
-          "odds": 23.0,
-          "url": "https://stake.jp/sports/e/e/e-e/46979857-gloucester-rugby-bristol-bears"
-        },
-        {
-          "site": "betfair-ex",
-          "outcome": "Gloucester Rugby",
-          "odds": 1.49,
-          "url": "https://www.betfair.com/exchange/plus/en/e/e/e-e-36478250"
-        },
-        {
-          "site": "betway",
-          "outcome": "Bristol Bears",
-          "odds": 3.5,
-          "url": "https://betway.com/g/en/sports/evt/17642720"
-        }
-      ]
+     "site": "Stake",
+     "outcome": "Draw",
+     "odds": 23.0,
+     "url": "https://stake.jp/sports/e/e/e-e/46979857-gloucester-rugby-bristol-bears"
     },
     {
-      "sport": "ice hockey",
-      "event": "Latvia U20 vs Switzerland U20",
-      "league": "U20 World Championship",
-      "market": "Regular Time Result",
-      "starts": "2026-12-31T18:00:00.000Z",
-      "sourceName": "OddsPapi",
-      "sourceUrl": "https://oddspapi.io",
-      "oddsChecked": "2026-12-31T18:49:01+05:30",
-      "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
-      "arbPct": -0.2481,
-      "stakePresent": true,
-      "stakeCombo": true,
-      "legs": [
-        {
-          "site": "Stake",
-          "outcome": "Latvia U20",
-          "odds": 4.7,
-          "url": "https://stake.jp/sports/e/e/e-e/1798740000000-latvia-switzerland"
-        },
-        {
-          "site": "bet365",
-          "outcome": "Draw",
-          "odds": 5.5,
-          "url": "https://www.bet365.com/#/AC/B17/C21188993/D19/E27380392/F19/"
-        },
-        {
-          "site": "draftkings",
-          "outcome": "Switzerland U20",
-          "odds": 1.645,
-          "url": "https://sportsbook.draftkings.com/event/35271647"
-        }
-      ]
+     "site": "betfair-ex",
+     "outcome": "Gloucester Rugby",
+     "odds": 1.49,
+     "url": "https://www.betfair.com/exchange/plus/en/e/e/e-e-36478250"
+    },
+    {
+     "site": "betway",
+     "outcome": "Bristol Bears",
+     "odds": 3.5,
+     "url": "https://betway.com/g/en/sports/evt/17642720"
     }
-  ],
-  "updatedAt": "2026-12-31T15:13:35Z",
-  "sourceNote": "Checked 31 Dec 2026 ~20:38-20:45 IST: Oddspedia Sure Bets listed 3 Stake A-League arbs but Stake odds (Newcastle 5.20, Sydney 2.14, Under 2.5 2.22) contradict market best odds (3.90, 1.83, ~1.95) and could not be verified on stake.jp (region-blocked), so treated as stale/phantom and not alerted. The Odds API cached odds had no Stake leg. OddsPapi quota exhausted (429). Retained earlier Stake bets with direct hedge links; verify odds before betting."
+   ]
+  },
+  {
+   "sport": "ice hockey",
+   "event": "Latvia U20 vs Switzerland U20",
+   "league": "U20 World Championship",
+   "market": "Regular Time Result",
+   "starts": "2026-12-31T18:00:00.000Z",
+   "sourceName": "OddsPapi",
+   "sourceUrl": "https://oddspapi.io",
+   "oddsChecked": "2026-12-31T18:49:01+05:30",
+   "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
+   "arbPct": -0.2481,
+   "stakePresent": true,
+   "stakeCombo": true,
+   "legs": [
+    {
+     "site": "Stake",
+     "outcome": "Latvia U20",
+     "odds": 4.7,
+     "url": "https://stake.jp/sports/e/e/e-e/1798740000000-latvia-switzerland"
+    },
+    {
+     "site": "bet365",
+     "outcome": "Draw",
+     "odds": 5.5,
+     "url": "https://www.bet365.com/#/AC/B17/C21188993/D19/E27380392/F19/"
+    },
+    {
+     "site": "draftkings",
+     "outcome": "Switzerland U20",
+     "odds": 1.645,
+     "url": "https://sportsbook.draftkings.com/event/35271647"
+    }
+   ]
+  }
+ ],
+ "updatedAt": "2026-12-31T20:46:44+05:30",
+ "sourceNote": "Refreshed 31 Dec 2026 ~8:47 PM IST: Oddspedia Sure Bets, OddsPortal, BetExplorer, OddStatus, OddsJet checked (no new Stake sure bet with verified link); OddsPapi quota exhausted (250/month). Retained trusted-hedge Stake bets, odds last checked 6:49-6:50 PM IST - verify odds before betting."
 }
