@@ -1,6 +1,40 @@
 {
   "bets": [
     {
+      "sport": "football",
+      "event": "AS Marsa vs Stade Tunisien",
+      "league": "Tunisia Ligue 1",
+      "market": "1X2",
+      "starts": "2027-01-02T13:00:00.000Z",
+      "sourceName": "Oddspedia Sure Bets",
+      "sourceUrl": "https://oddspedia.com/surebets",
+      "oddsChecked": "2026-12-31T20:05:00+05:30",
+      "note": "Stake away 2.20 re-verified on Stake match page ~20:05 IST 31 Dec 2026. 1xBet home/draw odds are as shown on Oddspedia; 1xBet was geo-blocked from the scanner browser, so verify 1xBet odds before betting.",
+      "arbPct": 5.12812785068657,
+      "stakePresent": true,
+      "stakeCombo": true,
+      "legs": [
+        {
+          "site": "Stake",
+          "outcome": "Stade Tunisien",
+          "odds": 2.2,
+          "url": "https://stake.com/sports/soccer/tunisia/ligue-1/1798894800000-avenir-s-marsa-stade-tunisien"
+        },
+        {
+          "site": "1xBet",
+          "outcome": "AS Marsa",
+          "odds": 5.71,
+          "url": null
+        },
+        {
+          "site": "1xBet",
+          "outcome": "Draw",
+          "odds": 3.11,
+          "url": null
+        }
+      ]
+    },
+    {
       "sport": "ice hockey",
       "event": "Fife Flyers vs Belfast Giants",
       "league": "Elite League",
@@ -236,6 +270,6 @@
       "stakeCombo": true
     }
   ],
-  "updatedAt": "2026-12-31T14:28:55.966318Z",
+  "updatedAt": "2026-12-31T14:36:59.225638Z",
   "sourceNote": "Synced from himanshuarb scanner + APIs."
 }
