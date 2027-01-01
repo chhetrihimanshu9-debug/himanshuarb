@@ -2,43 +2,6 @@
  "bets": [
   {
    "sport": "ice hockey",
-   "event": "Finland U20 vs Slovakia U20",
-   "league": "U20 World Championship",
-   "market": "Regular Time 1X2",
-   "starts": "2026-12-31T20:30:00.000Z",
-   "sourceName": "Surebet.com",
-   "sourceUrl": "https://en.surebet.com/surebets",
-   "oddsChecked": "2026-12-31T23:41:00+05:30",
-   "note": "Verify odds before betting.",
-   "arbPct": 0.93,
-   "stakePresent": true,
-   "stakeCombo": true,
-   "legs": [
-    {
-     "site": "Stake",
-     "outcome": "Draw",
-     "odds": 5.4,
-     "url": "https://stake.jp/sports/ice-hockey/international/u20-world-championship/1798749000000-finland-slovakia",
-     "amount": 1869.16
-    },
-    {
-     "site": "Stake",
-     "outcome": "Slovakia U20",
-     "odds": 7.2,
-     "url": "https://stake.jp/sports/ice-hockey/international/u20-world-championship/1798749000000-finland-slovakia",
-     "amount": 1401.87
-    },
-    {
-     "site": "DraftKings",
-     "outcome": "Finland U20",
-     "odds": 1.5,
-     "url": "https://sportsbook.draftkings.com",
-     "amount": 6728.97
-    }
-   ]
-  },
-  {
-   "sport": "ice hockey",
    "event": "Augsburger Panther vs Schwenninger Wild Wings",
    "league": "Germany - DEL",
    "market": "1-2 OT+SO",
@@ -68,36 +31,6 @@
    ]
   },
   {
-   "sport": "ice hockey",
-   "event": "Linkopings HC vs Frolunda HC",
-   "league": "Sweden SHL",
-   "market": "Total goals 5.5",
-   "starts": "2027-01-02T17:00:00.000Z",
-   "sourceName": "Surebet.com",
-   "sourceUrl": "https://en.surebet.com/surebets",
-   "oddsChecked": "2026-12-31T23:41:00+05:30",
-   "note": "Stake Total (Incl. Overtime and Penalties) - confirm Bet365 settles the same way. Verify odds before betting.",
-   "arbPct": 0.9091,
-   "stakePresent": true,
-   "stakeCombo": true,
-   "legs": [
-    {
-     "site": "Stake",
-     "outcome": "Over 5.5",
-     "odds": 2.22,
-     "url": "https://stake.jp/sports/ice-hockey/sweden/shl/1798909200000-linkopings-hc-frolunda-hc",
-     "amount": 4545.45
-    },
-    {
-     "site": "bet365",
-     "outcome": "Under 5.5",
-     "odds": 1.85,
-     "url": "https://www.bet365.com/#/AC/B17/C21191202/D19/E27550899/F19/I0/",
-     "amount": 5454.55
-    }
-   ]
-  },
-  {
    "sport": "football",
    "event": "Middlesbrough vs Preston North End",
    "league": "England Championship",
@@ -105,9 +38,9 @@
    "starts": "2027-01-01T15:00:00.000Z",
    "sourceName": "Surebet.com",
    "sourceUrl": "https://en.surebet.com/surebets",
-   "oddsChecked": "2026-12-31T23:13:00+05:30",
+   "oddsChecked": "2027-01-01T08:52:00+05:30",
    "note": "Verify odds before betting.",
-   "arbPct": 0.7,
+   "arbPct": 0.88,
    "stakePresent": true,
    "stakeCombo": true,
    "legs": [
@@ -128,120 +61,9 @@
     {
      "site": "Cloudbet",
      "outcome": "Over 10.5 corners",
-     "odds": 1.67,
+     "odds": 1.7,
      "url": "https://www.cloudbet.com",
      "amount": 3734.8
-    }
-   ]
-  },
-  {
-   "sport": "basketball",
-   "event": "Cleveland Cavaliers vs Los Angeles Clippers",
-   "league": "NBA",
-   "market": "1st half",
-   "starts": "2026-12-31T20:00:00.000Z",
-   "sourceName": "Surebet.com",
-   "sourceUrl": "https://en.surebet.com/surebets",
-   "oddsChecked": "2026-12-31T23:41:00+05:30",
-   "note": "Verify odds before betting.",
-   "arbPct": 0.65,
-   "stakePresent": true,
-   "stakeCombo": true,
-   "legs": [
-    {
-     "site": "Stake",
-     "outcome": "1 / DNB (1st half)",
-     "odds": 1.32,
-     "url": "https://stake.jp/sports/basketball/usa/nba/1798747200000-cleveland-cavaliers-la-clippers",
-     "amount": 7423.12
-    },
-    {
-     "site": "Stake",
-     "outcome": "X (1st half draw)",
-     "odds": 28.0,
-     "url": "https://stake.jp/sports/basketball/usa/nba/1798747200000-cleveland-cavaliers-la-clippers",
-     "amount": 349.95
-    },
-    {
-     "site": "Melbet",
-     "outcome": "2 (1st half)",
-     "odds": 4.4,
-     "url": "https://melbet.com/en/line/basketball/usa-nba/211741-cleveland-cavaliers-los-angeles-clippers",
-     "amount": 2226.94
-    }
-   ]
-  },
-  {
-   "sport": "basketball",
-   "event": "New Orleans Pelicans vs Los Angeles Lakers",
-   "league": "NBA",
-   "market": "1st half",
-   "starts": "2027-01-01T01:00:00.000Z",
-   "sourceName": "Surebet.com",
-   "sourceUrl": "https://en.surebet.com/surebets",
-   "oddsChecked": "2026-12-31T23:41:00+05:30",
-   "note": "Verify odds before betting.",
-   "arbPct": 0.65,
-   "stakePresent": true,
-   "stakeCombo": true,
-   "legs": [
-    {
-     "site": "Stake",
-     "outcome": "2 / DNB (1st half)",
-     "odds": 1.32,
-     "url": "https://stake.jp/sports/basketball/usa/nba/1798765200000-new-orleans-pelicans-los-angeles-lakers",
-     "amount": 6070.29
-    },
-    {
-     "site": "1xBet",
-     "outcome": "1X (1st half)",
-     "odds": 3.8,
-     "url": "https://1xbet.com",
-     "amount": 2108.63
-    },
-    {
-     "site": "1xBet",
-     "outcome": "1 (1st half)",
-     "odds": 4.4,
-     "url": "https://1xbet.com",
-     "amount": 1821.09
-    }
-   ]
-  },
-  {
-   "sport": "football",
-   "event": "Swansea City vs Charlton Athletic",
-   "league": "England Championship",
-   "market": "Corners 1X2",
-   "starts": "2027-01-01T15:00:00.000Z",
-   "sourceName": "Surebet.com",
-   "sourceUrl": "https://en.surebet.com/surebets",
-   "oddsChecked": "2026-12-31T23:41:00+05:30",
-   "note": "Most corners market. Verify odds before betting.",
-   "arbPct": 0.61,
-   "stakePresent": true,
-   "stakeCombo": true,
-   "legs": [
-    {
-     "site": "Stake",
-     "outcome": "Swansea City corners",
-     "odds": 1.31,
-     "url": "https://stake.jp/sports/soccer/england/championship/1798815600000-swansea-city-charlton-athletic",
-     "amount": 7680.17
-    },
-    {
-     "site": "1xBet",
-     "outcome": "Draw corners",
-     "odds": 11.4,
-     "url": "https://1xbet.com",
-     "amount": 882.55
-    },
-    {
-     "site": "1xBet",
-     "outcome": "Charlton Athletic corners",
-     "odds": 7.0,
-     "url": "https://1xbet.com",
-     "amount": 1437.29
     }
    ]
   },
@@ -281,75 +103,8 @@
      "amount": 3034.66
     }
    ]
-  },
-  {
-   "sport": "basketball",
-   "event": "Oklahoma City Thunder vs Miami Heat",
-   "league": "NBA",
-   "market": "Total 3-pointers 12.5",
-   "starts": "2027-01-01T01:00:00.000Z",
-   "sourceName": "Surebet.com",
-   "sourceUrl": "https://en.surebet.com/surebets",
-   "oddsChecked": "2026-12-31T23:48:00+05:30",
-   "note": "Oklahoma City Thunder team threes made. Melbet price from Surebet.com, verify odds before betting.",
-   "arbPct": 0.2,
-   "stakePresent": true,
-   "stakeCombo": true,
-   "legs": [
-    {
-     "site": "Stake",
-     "outcome": "Over 12.5",
-     "odds": 1.84,
-     "url": "https://stake.jp/sports/basketball/usa/nba/1798765200000-oklahoma-city-thunder-miami-heat",
-     "amount": 5445.54
-    },
-    {
-     "site": "Melbet",
-     "outcome": "Under 12.5",
-     "odds": 2.2,
-     "url": "https://melbet.com/",
-     "amount": 4554.46
-    }
-   ]
-  },
-  {
-   "sport": "rugby",
-   "event": "Gloucester Rugby vs Bristol Bears",
-   "league": "English Premiership",
-   "market": "1X2",
-   "starts": "2027-01-01T19:45:00.000Z",
-   "sourceName": "OddsPapi",
-   "sourceUrl": "https://oddspapi.io",
-   "oddsChecked": "2026-12-31T18:50:40+05:30",
-   "note": "Stake combination via OddsPapi (300+ bookmakers). Verify odds before betting; exchange commission not deducted.",
-   "arbPct": -0.0333,
-   "stakePresent": true,
-   "stakeCombo": true,
-   "legs": [
-    {
-     "site": "Stake",
-     "outcome": "Draw",
-     "odds": 23.0,
-     "url": "https://stake.jp/sports/e/e/e-e/46979857-gloucester-rugby-bristol-bears",
-     "amount": 434.64
-    },
-    {
-     "site": "betfair-ex",
-     "outcome": "Gloucester Rugby",
-     "odds": 1.49,
-     "url": "https://www.betfair.com/exchange/plus/en/e/e/e-e-36478250",
-     "amount": 6709.17
-    },
-    {
-     "site": "betway",
-     "outcome": "Bristol Bears",
-     "odds": 3.5,
-     "url": "https://betway.com/g/en/sports/evt/17642720",
-     "amount": 2856.19
-    }
-   ]
   }
  ],
- "updatedAt": "2027-01-01T00:52:26.796453+05:30",
+ "updatedAt": "2027-01-01T08:52:58+05:30",
  "sourceNote": "Synced from himanshuarb scanner + APIs."
 }
